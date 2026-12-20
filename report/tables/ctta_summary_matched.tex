@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ1. Wilcoxon signed-rank verdicts of SwarmCDA vs each baseline on mean online error, Holm-adjusted $p$ in brackets (+: SwarmCDA significantly better, =: no significant difference, -: worse; $p<0.05$; runs per benchmark: CIFAR-10-C 30, CIFAR-100-C 30, Office-Home 30).}
+\label{tab:ctta-summary-matched}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccc}
+\toprule
+Baseline & CIFAR-10-C & CIFAR-100-C & Office-Home \\
+\midrule
+Source-Only & + ($<$0.001) & + ($<$0.001) & + ($<$0.001) \\
+BN-Adapt & + ($<$0.001) & + ($<$0.001) & = (1.000) \\
+Tent & + ($<$0.001) & + ($<$0.001) & + ($<$0.001) \\
+SHOT-IM & + ($<$0.001) & + ($<$0.001) & = (0.059) \\
+EATA & + ($<$0.001) & + ($<$0.001) & + ($<$0.001) \\
+CoTTA & - ($<$0.001) & + ($<$0.001) & = (1.000) \\
++/=/- total &  &  & 14/3/1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

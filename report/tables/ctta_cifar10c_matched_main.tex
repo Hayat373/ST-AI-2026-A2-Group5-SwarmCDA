@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ1--RQ3. CIFAR-10-C continual test-time adaptation (matched compute budget), mean $\pm$ std over 30 independent runs (random domain orders, seeds 2026+run). Best: lowest error of a single run; Gap to best: (method mean $-$ best method mean) / best method mean; forgetting rate = max(0, $-$BWT). $p$ (Holm): two-sided Wilcoxon signed-rank test against SwarmCDA, Holm-adjusted over the 6 baselines; +/=/-: SwarmCDA significantly better / no difference / worse ($p<0.05$).}
+\label{tab:ctta-cifar10c-matched}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccccccccc}
+\toprule
+Method & Online Err. (\%) & Best (\%) & Gap to best (\%) & BWT (\%) & Src. Forget. (\%) & Latency (ms/batch) & Fwd-eq./batch & $p$ (Holm) & +/=/- \\
+\midrule
+Source-Only & 43.51 $\pm$ 0.00 & 43.51 & 143.71 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 905.48 $\pm$ 57.32 & 1.00 & $<$0.001 & + \\
+BN-Adapt & 20.06 $\pm$ 0.00 & 20.06 & 12.35 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 914.82 $\pm$ 56.00 & 1.00 & $<$0.001 & + \\
+Tent & 22.13 $\pm$ 1.82 & 20.04 & 23.99 & -3.43 $\pm$ 1.82 & 7.76 $\pm$ 3.78 & 5487.39 $\pm$ 378.32 & 9.00 & $<$0.001 & + \\
+SHOT-IM & 19.90 $\pm$ 0.33 & 19.34 & 11.49 & -1.50 $\pm$ 0.69 & 3.55 $\pm$ 0.81 & 5494.48 $\pm$ 383.11 & 9.00 & $<$0.001 & + \\
+EATA & 19.53 $\pm$ 0.33 & 18.97 & 9.41 & -1.45 $\pm$ 0.76 & 3.41 $\pm$ 0.68 & 5396.60 $\pm$ 405.17 & 9.00 & $<$0.001 & + \\
+CoTTA & 17.85 $\pm$ 0.15 & 17.50 & 0.00 & 0.97 $\pm$ 0.15 & 0.17 $\pm$ 0.27 & 5585.62 $\pm$ 408.30 & 8.90 & $<$0.001 & - \\
+SwarmCDA (Ours) & 18.48 $\pm$ 0.41 & 17.97 & 3.53 & 0.74 $\pm$ 0.37 & 0.22 $\pm$ 0.40 & 6455.08 $\pm$ 420.10 & 9.00 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

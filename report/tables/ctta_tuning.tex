@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Design study of SwarmCDA on the four held-out validation corruptions (speckle noise, Gaussian blur, spatter, saturate), which are not among the 15 test corruptions. V0 is the design evaluated in the paper.}
+\label{tab:tuning}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccc}
+\toprule
+Validation set & Variant & n & Online Err. (\%) & BWT (\%) & $\Delta$ vs V0 \\
+\midrule
+CIFAR-10 & V3 next-batch fitness & 5 & 15.34 $\pm$ 0.12 & 0.51 $\pm$ 0.20 & -0.08 \\
+CIFAR-10 & V6 = V2+V3+V4 & 5 & 15.35 $\pm$ 0.14 & 0.61 $\pm$ 0.25 & -0.07 \\
+CIFAR-10 & Fixed weights & 5 & 15.36 $\pm$ 0.06 & -0.37 $\pm$ 0.42 & -0.06 \\
+CIFAR-10 & V2 stability fitness & 5 & 15.37 $\pm$ 0.18 & 0.17 $\pm$ 0.49 & -0.05 \\
+CIFAR-10 & V0 current & 5 & 15.42 $\pm$ 0.14 & 0.42 $\pm$ 0.31 & -- \\
+CIFAR-10 & V4 fast shift detector & 5 & 15.42 $\pm$ 0.14 & 0.41 $\pm$ 0.29 & +0.00 \\
+CIFAR-10 & V1 anchor floor & 5 & 15.47 $\pm$ 0.14 & 0.03 $\pm$ 0.24 & +0.05 \\
+CIFAR-10 & V5 = V1+V3+V4 & 5 & 15.47 $\pm$ 0.16 & -0.29 $\pm$ 0.47 & +0.05 \\
+CIFAR-100 & Fixed weights & 5 & 28.25 $\pm$ 0.26 & -0.03 $\pm$ 0.47 & -0.15 \\
+CIFAR-100 & V5 = V1+V3+V4 & 5 & 28.32 $\pm$ 0.27 & 0.23 $\pm$ 0.71 & -0.07 \\
+CIFAR-100 & V2 stability fitness & 5 & 28.37 $\pm$ 0.14 & 0.34 $\pm$ 0.48 & -0.02 \\
+CIFAR-100 & V0 current & 5 & 28.39 $\pm$ 0.15 & 0.32 $\pm$ 0.44 & -- \\
+CIFAR-100 & V1 anchor floor & 5 & 28.40 $\pm$ 0.20 & 0.07 $\pm$ 0.31 & +0.01 \\
+CIFAR-100 & V4 fast shift detector & 5 & 28.40 $\pm$ 0.19 & -0.15 $\pm$ 0.24 & +0.00 \\
+CIFAR-100 & V3 next-batch fitness & 5 & 28.50 $\pm$ 0.42 & -0.06 $\pm$ 1.12 & +0.11 \\
+CIFAR-100 & V6 = V2+V3+V4 & 5 & 28.52 $\pm$ 0.45 & 0.06 $\pm$ 1.09 & +0.13 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

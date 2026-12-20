@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ1, budget check on CIFAR-100-C. Tent, SHOT-IM and EATA with three Adam steps per batch (matched budget, main tables) and with one step per batch (their published setting), against SwarmCDA at the matched budget. $\Delta$, Holm-adjusted Wilcoxon $p$ (over the three one-step baselines) and verdict are paired by run.}
+\label{tab:onestep}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccccccc}
+\toprule
+Method & Steps/batch & n & Online Err. (\%) & BWT (\%) & Fwd-eq./batch & $\Delta$ (Ours$-$base) [95\% CI] & $p$ (Holm) & +/=/- \\
+\midrule
+Tent & 3 & 30 & 56.84 $\pm$ 4.03 & -31.40 $\pm$ 2.43 & 9.00 & -- & -- & -- \\
+Tent & 1 & 30 & 34.57 $\pm$ 0.86 & -3.63 $\pm$ 0.96 & 3.00 & -1.81 [-2.05, -1.58] & $<$0.001 & + \\
+SHOT-IM & 3 & 30 & 36.25 $\pm$ 0.52 & -3.54 $\pm$ 0.99 & 9.00 & -- & -- & -- \\
+SHOT-IM & 1 & 30 & 32.66 $\pm$ 0.35 & -0.41 $\pm$ 0.52 & 3.00 & +0.11 [-0.02, +0.24] & 0.560 & = \\
+EATA & 3 & 30 & 46.92 $\pm$ 3.06 & -23.66 $\pm$ 5.07 & 9.00 & -- & -- & -- \\
+EATA & 1 & 30 & 32.66 $\pm$ 0.39 & -1.63 $\pm$ 0.83 & 3.00 & +0.10 [-0.06, +0.28] & 0.560 & = \\
+SwarmCDA (Ours) & 1 + 3 look-ahead & 30 & 32.77 $\pm$ 0.47 & -0.79 $\pm$ 0.72 & 9.00 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

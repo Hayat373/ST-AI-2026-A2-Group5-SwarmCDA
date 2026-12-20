@@ -1,0 +1,41 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ3. Per-batch latency measured alone on one NVIDIA T4 (one process, nothing else on the machine), canonical domain order: median and interquartile range over the batches of the stream, and mean (first batch excluded). CoTTA's times are bimodal (batches with and without augmentation), so its mean is the comparable value.}
+\label{tab:latency-clean}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llccccc}
+\toprule
+Benchmark & Method & Median (ms/batch) & IQR (ms) & Mean (ms/batch) & Fwd-eq./batch & Batches \\
+\midrule
+CIFAR-10-C & Source-Only & 934.2 & [928.4, 941.2] & 936.7 & 1.00 & 150 \\
+CIFAR-10-C & BN-Adapt & 946.1 & [943.7, 948.0] & 946.2 & 1.00 & 150 \\
+CIFAR-10-C & Tent & 5676.4 & [5665.8, 5685.6] & 5675.1 & 9.00 & 150 \\
+CIFAR-10-C & SHOT-IM & 5675.0 & [5658.4, 5690.1] & 5672.6 & 9.00 & 150 \\
+CIFAR-10-C & EATA & 5691.3 & [5676.7, 5696.5] & 5686.0 & 9.00 & 150 \\
+CIFAR-10-C & CoTTA & 4347.8 & [4339.9, 9323.0] & 5822.9 & 8.90 & 150 \\
+CIFAR-10-C & SwarmCDA (Ours) & 6654.0 & [6638.3, 6667.4] & 6651.1 & 9.00 & 150 \\
+CIFAR-10-C & Fixed weights (no PSO) & 2839.7 & [2834.0, 2844.7] & 2838.9 & 5.00 & 150 \\
+CIFAR-10-C & Random search (same E) & 6657.4 & [6639.6, 6667.5] & 6653.2 & 9.00 & 150 \\
+CIFAR-100-C & Source-Only & 262.5 & [261.2, 264.0] & 262.6 & 1.00 & 150 \\
+CIFAR-100-C & BN-Adapt & 271.6 & [270.5, 272.5] & 271.4 & 1.00 & 150 \\
+CIFAR-100-C & Tent & 1742.0 & [1737.3, 1748.9] & 1744.0 & 9.00 & 150 \\
+CIFAR-100-C & SHOT-IM & 1747.6 & [1740.5, 1752.3] & 1746.2 & 9.00 & 150 \\
+CIFAR-100-C & EATA & 1762.8 & [1760.7, 1764.6] & 1761.6 & 9.00 & 150 \\
+CIFAR-100-C & CoTTA & 2785.8 & [1318.5, 2794.9] & 2200.2 & 9.20 & 150 \\
+CIFAR-100-C & SwarmCDA (Ours) & 2023.8 & [2018.5, 2027.2] & 2022.0 & 9.00 & 150 \\
+CIFAR-100-C & Fixed weights (no PSO) & 893.6 & [890.6, 897.7] & 894.6 & 5.00 & 150 \\
+CIFAR-100-C & Random search (same E) & 2024.5 & [2018.7, 2028.1] & 2023.2 & 9.00 & 150 \\
+Office-Home & Source-Only & 0.3 & [0.3, 0.4] & 0.4 & 1.00 & 166 \\
+Office-Home & BN-Adapt & 0.3 & [0.3, 0.4] & 0.3 & 1.00 & 166 \\
+Office-Home & Tent & 4.4 & [4.4, 4.6] & 4.5 & 9.00 & 166 \\
+Office-Home & SHOT-IM & 5.4 & [5.1, 5.7] & 5.5 & 9.00 & 166 \\
+Office-Home & EATA & 9.7 & [9.6, 9.8] & 9.7 & 9.00 & 166 \\
+Office-Home & CoTTA & 21.4 & [10.7, 21.7] & 17.5 & 8.10 & 166 \\
+Office-Home & SwarmCDA (Ours) & 9.4 & [9.2, 9.7] & 9.7 & 9.00 & 166 \\
+Office-Home & Fixed weights (no PSO) & 2.8 & [2.7, 2.8] & 2.8 & 5.00 & 166 \\
+Office-Home & Random search (same E) & 9.4 & [9.2, 9.6] & 9.5 & 9.00 & 166 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

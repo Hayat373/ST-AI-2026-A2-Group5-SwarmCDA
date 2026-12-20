@@ -1,0 +1,95 @@
+{
+  "benchmark": "cifar10c_val",
+  "budget": {
+    "mode": "matched",
+    "grad_steps": 3,
+    "cotta_aug": 4,
+    "units": 9.0
+  },
+  "swarm_config": {
+    "num_particles": 8,
+    "evals_per_batch": 4,
+    "bounds": [
+      [
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        5.0
+      ]
+    ],
+    "init_weights": [
+      1.0,
+      1.0,
+      0.5
+    ],
+    "w_start": 0.72,
+    "w_end": 0.35,
+    "anneal_evals": 10,
+    "c1": 1.49,
+    "c2": 1.49,
+    "v_max_ratio": 0.25,
+    "fitness": "ent_div",
+    "stab_gamma": 1.0,
+    "prequential": false,
+    "rediversify": true,
+    "use_pso": true,
+    "search": "pso",
+    "oracle_rediv": false,
+    "shift_kappa": 3.0,
+    "shift_ema": 0.1,
+    "shift_min_std": 0.02,
+    "shift_warmup": 5,
+    "shift_cooldown": 10
+  },
+  "optim_config": {
+    "lr": 0.001,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.0
+  },
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16",
+  "n_stream": 2000,
+  "n_eval": 1000,
+  "batch_size": 0,
+  "orders": [
+    [
+      "speckle_noise",
+      "gaussian_blur",
+      "spatter",
+      "saturate"
+    ],
+    [
+      "saturate",
+      "speckle_noise",
+      "spatter",
+      "gaussian_blur"
+    ],
+    [
+      "spatter",
+      "speckle_noise",
+      "gaussian_blur",
+      "saturate"
+    ],
+    [
+      "saturate",
+      "gaussian_blur",
+      "speckle_noise",
+      "spatter"
+    ],
+    [
+      "gaussian_blur",
+      "spatter",
+      "saturate",
+      "speckle_noise"
+    ]
+  ]
+}

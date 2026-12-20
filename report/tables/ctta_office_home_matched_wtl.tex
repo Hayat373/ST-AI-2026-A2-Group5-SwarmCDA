@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ1--RQ2. Office-Home: Wilcoxon signed-rank Win/Tie/Loss of SwarmCDA against each baseline over 30 runs (tie if $|\Delta|\le0.05$ pp). $\Delta$: mean paired difference SwarmCDA $-$ baseline (negative = lower error; positive BWT = less forgetting) with a 95\% bootstrap confidence interval; verdicts use the Holm-adjusted $p$.}
+\label{tab:wtl-office-home-matched}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccccc}
+\toprule
+Baseline & Metric & n & W/T/L & $\Delta$ (Ours$-$base) [95\% CI] & $p$ & $p$ (Holm) & Verdict \\
+\midrule
+Source-Only & Online error & 30 & 23/0/7 & -0.75 [-0.93, -0.55] & $<$0.001 & $<$0.001 & + \\
+Source-Only & BWT & 30 & 10/2/18 & -0.09 [-0.17, -0.02] & 0.025 & 0.125 & = \\
+BN-Adapt & Online error & 30 & 9/11/10 & -0.00 [-0.03, +0.03] & 0.719 & 1.000 & = \\
+BN-Adapt & BWT & 30 & 10/2/18 & -0.09 [-0.17, -0.02] & 0.025 & 0.125 & = \\
+Tent & Online error & 30 & 20/8/2 & -0.10 [-0.14, -0.06] & $<$0.001 & $<$0.001 & + \\
+Tent & BWT & 30 & 18/4/8 & +0.04 [-0.10, +0.18] & 0.325 & 0.686 & = \\
+SHOT-IM & Online error & 30 & 6/9/15 & +0.07 [+0.02, +0.12] & 0.020 & 0.059 & = \\
+SHOT-IM & BWT & 30 & 13/0/17 & -0.11 [-0.24, +0.02] & 0.229 & 0.686 & = \\
+EATA & Online error & 30 & 20/8/2 & -0.09 [-0.13, -0.05] & $<$0.001 & $<$0.001 & + \\
+EATA & BWT & 30 & 15/6/9 & +0.07 [-0.07, +0.22] & 0.371 & 0.686 & = \\
+CoTTA & Online error & 30 & 13/5/12 & -0.01 [-0.08, +0.06] & 0.655 & 1.000 & = \\
+CoTTA & BWT & 30 & 4/8/18 & -0.12 [-0.19, -0.05] & 0.002 & 0.013 & - \\
+Total &  &  &  &  &  &  & 3/8/1 (+/=/-) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
