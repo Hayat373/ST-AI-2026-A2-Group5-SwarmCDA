@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ4. CIFAR-100-C: ablation of the fitness function, swarm re-diversification and the search itself over 30 runs (two-sided Wilcoxon $p$ against the full method, not adjusted because each variant answers a separate question; $\Delta$Err $>0$: the variant has higher error; +: the full method is significantly better, -: the variant is). Diagnostic rows use information the real method does not have.}
+\label{tab:abl-cifar100c-matched}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccccccc}
+\toprule
+Variant & n & Online Err. (\%) & BWT (\%) & Latency (ms/batch) & Fwd-eq./batch & $\Delta$Err vs Full [95\% CI] & $p$ (Wilcoxon) & +/=/- \\
+\midrule
+Full SwarmCDA (ent.+div. fitness, re-diversification) & 30 & 32.77 $\pm$ 0.47 & -0.79 $\pm$ 0.72 & 1959.37 $\pm$ 154.82 & 9.00 & -- & -- & -- \\
+Entropy-only + Static & 30 & 33.15 $\pm$ 0.91 & -2.14 $\pm$ 1.72 & 1942.14 $\pm$ 125.63 & 9.00 & +0.39 [+0.06, +0.71] & 0.052 & = \\
+Entropy-only fitness & 30 & 33.33 $\pm$ 0.87 & -2.60 $\pm$ 1.59 & 1935.80 $\pm$ 120.83 & 9.00 & +0.56 [+0.29, +0.83] & $<$0.001 & + \\
+Fixed weights (no PSO) & 30 & 32.00 $\pm$ 0.21 & -0.23 $\pm$ 0.26 & 854.37 $\pm$ 62.25 & 5.00 & -0.77 [-0.91, -0.62] & $<$0.001 & - \\
+Random search (same E) & 30 & 32.28 $\pm$ 0.40 & -0.22 $\pm$ 0.50 & 1933.59 $\pm$ 135.69 & 9.00 & -0.49 [-0.65, -0.34] & $<$0.001 & - \\
+Static PSO (no re-div) & 30 & 32.75 $\pm$ 0.58 & -0.85 $\pm$ 0.87 & 1942.19 $\pm$ 124.93 & 9.00 & -0.02 [-0.20, +0.19] & 0.329 & = \\
+Diagnostic: Oracle re-div (true boundaries) & 30 & 32.72 $\pm$ 0.42 & -0.61 $\pm$ 0.57 & 1932.68 $\pm$ 134.71 & 9.00 & -0.05 [-0.14, +0.03] & 0.339 & = \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
