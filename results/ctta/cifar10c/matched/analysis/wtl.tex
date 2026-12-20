@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ1--RQ2. CIFAR-10-C: Wilcoxon signed-rank Win/Tie/Loss of SwarmCDA against each baseline over 30 runs (tie if $|\Delta|\le0.05$ pp). $\Delta$: mean paired difference SwarmCDA $-$ baseline (negative = lower error; positive BWT = less forgetting) with a 95\% bootstrap confidence interval; verdicts use the Holm-adjusted $p$.}
+\label{tab:wtl-cifar10c-matched}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccccc}
+\toprule
+Baseline & Metric & n & W/T/L & $\Delta$ (Ours$-$base) [95\% CI] & $p$ & $p$ (Holm) & Verdict \\
+\midrule
+Source-Only & Online error & 30 & 30/0/0 & -25.02 [-25.16, -24.87] & $<$0.001 & $<$0.001 & + \\
+Source-Only & BWT & 30 & 29/0/1 & +0.74 [+0.61, +0.87] & $<$0.001 & $<$0.001 & + \\
+BN-Adapt & Online error & 30 & 30/0/0 & -1.57 [-1.71, -1.42] & $<$0.001 & $<$0.001 & + \\
+BN-Adapt & BWT & 30 & 29/0/1 & +0.74 [+0.61, +0.87] & $<$0.001 & $<$0.001 & + \\
+Tent & Online error & 30 & 30/0/0 & -3.65 [-4.34, -3.04] & $<$0.001 & $<$0.001 & + \\
+Tent & BWT & 30 & 30/0/0 & +4.17 [+3.58, +4.80] & $<$0.001 & $<$0.001 & + \\
+SHOT-IM & Online error & 30 & 30/0/0 & -1.42 [-1.62, -1.21] & $<$0.001 & $<$0.001 & + \\
+SHOT-IM & BWT & 30 & 30/0/0 & +2.24 [+2.00, +2.48] & $<$0.001 & $<$0.001 & + \\
+EATA & Online error & 30 & 28/0/2 & -1.05 [-1.23, -0.86] & $<$0.001 & $<$0.001 & + \\
+EATA & BWT & 30 & 30/0/0 & +2.19 [+1.91, +2.47] & $<$0.001 & $<$0.001 & + \\
+CoTTA & Online error & 30 & 0/1/29 & +0.63 [+0.48, +0.81] & $<$0.001 & $<$0.001 & - \\
+CoTTA & BWT & 30 & 4/1/25 & -0.23 [-0.35, -0.11] & 0.001 & 0.001 & - \\
+Total &  &  &  &  &  &  & 10/0/2 (+/=/-) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

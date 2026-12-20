@@ -15,7 +15,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 QUERIES = {"Q1": (142, 94), "Q2": (56, 299), "Q3": (267, 271), "Q4": (154, 34)}
-REMOVED_BEFORE_SCREENING = 412
+# Records removed before screening, as reported in the Group-5 PRISMA review (Fig. 1 of the paper)
+REMOVED = {"duplicates": 158, "outside 2023-2026": 242, "other document types": 12}
+REMOVED_BEFORE_SCREENING = sum(REMOVED.values())  # 412
 FULL_TEXT = 66
 INCLUDED = 30
 
@@ -41,38 +43,40 @@ def main() -> None:
     excluded_full = FULL_TEXT - INCLUDED
     assert identified == 1317 and screened == 905
 
-    fig, ax = plt.subplots(figsize=(8.6, 6.4))
+    fig, ax = plt.subplots(figsize=(8.6, 6.0))
     ax.set_xlim(0, 8.6)
-    ax.set_ylim(0, 6.4)
+    ax.set_ylim(0, 6.0)
     ax.axis("off")
 
-    for y, label in [(5.25, "Identification"), (3.05, "Screening"), (0.55, "Included")]:
-        ax.text(0.22, y, label, rotation=90, ha="center", va="center", fontsize=9.5,
+    rows = {"Identification": 5.15, "Screening": 3.6, "Eligibility": 2.15, "Included": 0.7}
+    for label, y in rows.items():
+        ax.text(0.25, y, label.upper(), rotation=90, ha="center", va="center", fontsize=8.6,
                 fontweight="bold", color="#2B4C7E")
 
-    per_q = "; ".join(f"{q}: {s}+{i}" for q, (s, i) in QUERIES.items())
-    box(ax, 0.55, 4.75, 4.1, 1.15,
-        f"Records identified (2023-2026)\nScopus n = {scopus};  IEEE Xplore n = {ieee}\n"
-        f"Total n = {identified:,}\n({per_q})", fc="#E8F1FA", bold=False)
-    box(ax, 5.15, 4.95, 3.2, 0.75,
-        f"Records removed before screening\n(duplicates / ineligible)  n = {REMOVED_BEFORE_SCREENING}", fc="#FCE8E6", ec="#B3261E")
-    box(ax, 0.55, 3.35, 4.1, 0.75, f"Records screened (title & abstract)\nn = {screened}")
-    box(ax, 5.15, 3.35, 3.2, 0.75, f"Records excluded\nn = {excluded_screen}", fc="#FCE8E6", ec="#B3261E")
-    box(ax, 0.55, 1.95, 4.1, 0.75, f"Full-text articles assessed for eligibility\nn = {FULL_TEXT}")
-    box(ax, 5.15, 1.95, 3.2, 0.75, f"Full-text articles excluded\nn = {excluded_full}", fc="#FCE8E6", ec="#B3261E")
-    box(ax, 0.55, 0.15, 4.1, 0.8, f"Studies included in the synthesis\nn = {INCLUDED}", fc="#E6F4EA", ec="#1E7E34", bold=True)
+    h = 0.95
+    box(ax, 0.6, rows["Identification"] - h / 2, 4.0, h,
+        f"Records identified from databases (n = {identified:,})\nScopus (n = {scopus}), IEEE Xplore (n = {ieee})", fc="#E8F1FA")
+    box(ax, 5.05, rows["Identification"] - h / 2, 3.35, h,
+        f"Removed before screening (n = {REMOVED_BEFORE_SCREENING})\n"
+        f"duplicates {REMOVED['duplicates']}, outside 2023-2026 {REMOVED['outside 2023-2026']},\n"
+        f"other document types {REMOVED['other document types']}", fc="#FCE8E6", ec="#B3261E")
+    box(ax, 0.6, rows["Screening"] - 0.36, 4.0, 0.72, f"Records screened by title and abstract\n(n = {screened})")
+    box(ax, 5.05, rows["Screening"] - 0.3, 3.35, 0.6, f"Excluded at screening (n = {excluded_screen})", fc="#FCE8E6", ec="#B3261E")
+    box(ax, 0.6, rows["Eligibility"] - 0.36, 4.0, 0.72, f"Full-text reports assessed\nfor eligibility (n = {FULL_TEXT})")
+    box(ax, 5.05, rows["Eligibility"] - 0.3, 3.35, 0.6, f"Excluded at full text (n = {excluded_full})", fc="#FCE8E6", ec="#B3261E")
+    box(ax, 0.6, rows["Included"] - 0.38, 4.0, 0.76, f"Studies included in\nthe synthesis (n = {INCLUDED})", fc="#E6F4EA", ec="#1E7E34", bold=True)
 
-    arrow(ax, 2.6, 4.72, 2.6, 4.13)
-    arrow(ax, 4.68, 5.32, 5.12, 5.32)
-    arrow(ax, 4.68, 3.72, 5.12, 3.72)
-    arrow(ax, 2.6, 3.32, 2.6, 2.73)
-    arrow(ax, 4.68, 2.32, 5.12, 2.32)
-    arrow(ax, 2.6, 1.92, 2.6, 0.98)
+    arrow(ax, 2.6, rows["Identification"] - h / 2 - 0.03, 2.6, rows["Screening"] + 0.39)
+    arrow(ax, 2.6, rows["Screening"] - 0.39, 2.6, rows["Eligibility"] + 0.39)
+    arrow(ax, 2.6, rows["Eligibility"] - 0.39, 2.6, rows["Included"] + 0.41)
+    for y in (rows["Identification"], rows["Screening"], rows["Eligibility"]):
+        arrow(ax, 4.63, y, 5.02, y)
 
     out = Path(__file__).resolve().parents[1] / "report" / "figures"
     out.mkdir(parents=True, exist_ok=True)
     plt.tight_layout()
     plt.savefig(out / "fig1_prisma_flow.pdf")
+    plt.savefig(out / "fig1_prisma_flow.svg")
     plt.savefig(out / "fig1_prisma_flow.png", dpi=220)
     plt.close()
     print(f"Saved PRISMA flow diagram to {out}")
