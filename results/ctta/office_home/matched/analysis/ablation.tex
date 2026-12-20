@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{RQ4. Office-Home: ablation of the fitness function, swarm re-diversification and the search itself over 30 runs (two-sided Wilcoxon $p$ against the full method, not adjusted because each variant answers a separate question; $\Delta$Err $>0$: the variant has higher error; +: the full method is significantly better, -: the variant is). Diagnostic rows use information the real method does not have.}
+\label{tab:abl-office-home-matched}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccccccc}
+\toprule
+Variant & n & Online Err. (\%) & BWT (\%) & Latency (ms/batch) & Fwd-eq./batch & $\Delta$Err vs Full [95\% CI] & $p$ (Wilcoxon) & +/=/- \\
+\midrule
+Full SwarmCDA (ent.+div. fitness, re-diversification) & 30 & 41.78 $\pm$ 4.45 & -0.09 $\pm$ 0.20 & 10.14 $\pm$ 0.43 & 9.00 & -- & -- & -- \\
+Entropy-only + Static & 30 & 41.77 $\pm$ 4.45 & -0.06 $\pm$ 0.22 & 9.64 $\pm$ 0.66 & 9.00 & -0.00 [-0.01, +0.01] & 0.761 & = \\
+Entropy-only fitness & 30 & 41.78 $\pm$ 4.45 & -0.07 $\pm$ 0.19 & 9.78 $\pm$ 0.53 & 9.00 & -0.00 [-0.01, +0.01] & 0.581 & = \\
+Fixed weights (no PSO) & 30 & 41.77 $\pm$ 4.43 & 0.00 $\pm$ 0.07 & 3.15 $\pm$ 0.20 & 5.00 & -0.00 [-0.03, +0.02] & 0.792 & = \\
+Random search (same E) & 30 & 41.78 $\pm$ 4.46 & -0.07 $\pm$ 0.14 & 9.79 $\pm$ 0.29 & 9.00 & +0.01 [-0.01, +0.03] & 0.347 & = \\
+Static PSO (no re-div) & 30 & 41.78 $\pm$ 4.45 & -0.04 $\pm$ 0.22 & 10.30 $\pm$ 0.83 & 9.00 & -0.00 [-0.01, +0.01] & 0.877 & = \\
+Diagnostic: Oracle re-div (true boundaries) & 30 & 41.78 $\pm$ 4.45 & -0.09 $\pm$ 0.22 & 9.88 $\pm$ 0.33 & 9.00 & -0.00 [-0.01, +0.01] & 1.000 & = \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -6,3 +6,8 @@ matplotlib>=3.6.0
 pandas>=2.0.0
 scikit-learn>=1.3.0
 Pillow>=10.0.0
+# CIFAR-10-C / CIFAR-100-C source models (not on PyPI); install separately:
+#   pip install git+https://github.com/RobustBench/robustbench.git
+# For an exact reproduction pin the commit the runs used (results/env_*.txt, line "robustbench direct_url", field "commit_id"):
+#   pip install git+https://github.com/RobustBench/robustbench.git@78fcc9e48a07a861268f295a777b975f25155964
+#   (commit used by every CTTA run; torch 2.11.0+cu130, recorded in results/env_*.txt)
