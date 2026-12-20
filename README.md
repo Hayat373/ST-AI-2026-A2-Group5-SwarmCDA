@@ -14,7 +14,9 @@
 
 **Repository:** https://github.com/Hayat373/ST-AI-2026-A2-Group5-SwarmCDA
 
-**Zenodo:** first submission [10.5281/zenodo.24922036](https://doi.org/10.5281/zenodo.24922036); the DOI of this revised version (v2.0.0) will be added here after its release.
+**Zenodo:** this version (v2.0.0) [10.5281/zenodo.25462014](https://doi.org/10.5281/zenodo.25462014); first submission [10.5281/zenodo.24922036](https://doi.org/10.5281/zenodo.24922036)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25462014.svg)](https://doi.org/10.5281/zenodo.25462014)
 
 ### Group roster
 

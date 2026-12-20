@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 title: "SwarmCDA: Online Particle Swarm Loss Weighting for Continual Test-Time Adaptation"
 version: "2.0.0"
-# date-released: "YYYY-MM-DD"   # set when the revised version is released on Zenodo
-# doi: "10.5281/zenodo.XXXXXXX"  # DOI of the revised Zenodo version
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25462014"
 license: MIT
 type: software
 repository-code: "https://github.com/Hayat373/ST-AI-2026-A2-Group5-SwarmCDA"
