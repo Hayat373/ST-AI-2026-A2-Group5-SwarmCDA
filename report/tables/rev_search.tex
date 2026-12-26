@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Does the search beat a fixed weighting? Each search variant against the fixed weighting $\lambda^{(0)}=(1,1,0.5)$ (one update per batch, no search) on the same domain orders. $\Delta$: mean paired difference in online error (negative: the search is better); $p$: two-sided Wilcoxon signed-rank test (+: the search is significantly better, -: worse). SwarmCDA-S scores the candidates on the next batch, adds a prediction-stability penalty to the fitness and keeps $\lambda_A\ge 0.5$. Last column: mean global-best weights at the end of the stream.}
+\label{tab:rev-search}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccccc}
+\toprule
+Benchmark & Search & $n$ & Online err. (\%) & $\Delta$ to fixed [95\% CI] & $p$ & final $g^*$ ($\lambda_H, \lambda_M, \lambda_A$) \\
+\midrule
+CIFAR-10-C & SwarmCDA & 30 & 18.48 $\pm$ 0.41 & -0.91 [-1.04, -0.76] & $<$0.001 + & (2.00, 1.27, 0.05) \\
+CIFAR-10-C & SwarmCDA-S (stable fitness) & 30 & 19.22 $\pm$ 0.09 & -0.18 [-0.21, -0.15] & $<$0.001 + & (1.68, 1.15, 0.55) \\
+CIFAR-10-C & Random search (same $E$) & 30 & 18.83 $\pm$ 0.47 & -0.56 [-0.72, -0.41] & $<$0.001 + & (1.96, 1.19, 0.41) \\
+CIFAR-100-C & SwarmCDA & 30 & 32.77 $\pm$ 0.47 & +0.77 [+0.62, +0.91] & $<$0.001 - & (2.00, 1.23, 0.00) \\
+CIFAR-100-C & SwarmCDA-S (stable fitness) & 30 & 32.11 $\pm$ 0.45 & +0.11 [-0.02, +0.25] & 0.404 = & (2.00, 0.71, 0.50) \\
+CIFAR-100-C & Random search (same $E$) & 30 & 32.28 $\pm$ 0.40 & +0.28 [+0.16, +0.40] & $<$0.001 - & (1.95, 1.10, 0.36) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

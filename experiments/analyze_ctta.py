@@ -308,7 +308,9 @@ def detector_stats(runs, window: int = 3) -> Dict[str, float]:
 
 def tex_table(df: pd.DataFrame, caption: str, label: str, colspec: str) -> str:
     """LaTeX table; needs \\usepackage{booktabs,adjustbox}. Wide tables shrink to the text width."""
-    esc = lambda s: s.replace("_", r"\_").replace(r"$\_", "$_")
+    def esc(s: str) -> str:  # escape "_" outside math only ($...$ segments are kept as they are)
+        parts = s.split("$")
+        return "$".join(x if k % 2 else x.replace("_", r"\_") for k, x in enumerate(parts))
     head = " & ".join(str(c).replace("%", r"\%") for c in df.columns) + r" \\"
     rows = "\n".join(" & ".join(str(c) for c in r) + r" \\" for r in df.itertuples(index=False))
     label = label.replace("_", "-")  # no escaped characters inside \label

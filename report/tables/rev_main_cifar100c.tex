@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{CIFAR-100-C, every baseline at its published setting (one update per batch; EATA with SGD; CoTTA with 32 augmentations), 2,000 streamed and 1,000 held-out images per corruption, mean $\pm$ std over $n$ domain orders. Fwd-eq.: measured forward-pass equivalents per batch. $\Delta$: mean paired difference method $-$ SwarmCDA in online error (positive: SwarmCDA better) with 95\% bootstrap CI and the number of paired orders; $p$: two-sided Wilcoxon signed-rank test, Holm-adjusted over the 8 baselines (unadjusted for the SwarmCDA variants); +/=/-: SwarmCDA significantly better / no difference / worse.}
+\label{tab:rev-main-cifar100c}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccccc}
+\toprule
+Method & Setting & $n$ & Online err. (\%) & BWT (\%) & Fwd-eq. & $\Delta$ to SwarmCDA [95\% CI] & $p$ (Holm) \\
+\midrule
+Source-Only & -- & 30 & 46.30 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 1.0 & +13.53 [+13.36, +13.69] (30) & $<$0.001 + \\
+BN-Adapt & BN stats & 30 & 35.02 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 1.0 & +2.25 [+2.08, +2.41] (30) & $<$0.001 + \\
+Tent & 1 step & 30 & 34.57 $\pm$ 0.86 & -3.63 $\pm$ 0.96 & 3.0 & +1.81 [+1.58, +2.05] (30) & $<$0.001 + \\
+SHOT-IM & 1 step & 30 & 32.66 $\pm$ 0.35 & -0.41 $\pm$ 0.52 & 3.0 & -0.11 [-0.24, +0.02] (30) & 0.560 = \\
+EATA & 1 step, SGD & 30 & 31.94 $\pm$ 0.16 & 0.70 $\pm$ 0.29 & 3.0 & -0.83 [-0.98, -0.69] (30) & $<$0.001 - \\
+CoTTA & 32 aug. & 30 & 32.98 $\pm$ 0.08 & 0.85 $\pm$ 0.14 & 24.2 & +0.21 [+0.04, +0.37] (30) & 0.036 + \\
+SAR & SAM, 1 step & 30 & 32.77 $\pm$ 0.40 & -1.55 $\pm$ 0.75 & 6.0 & -0.00 [-0.15, +0.14] (30) & 0.598 = \\
+RoTTA & memory 64 & 30 & 47.36 $\pm$ 0.96 & -27.93 $\pm$ 8.86 & 5.0 & +14.59 [+14.24, +14.97] (30) & $<$0.001 + \\
+Fixed weights (anchored IM) & 1 step & 30 & 32.00 $\pm$ 0.21 & -0.23 $\pm$ 0.26 & 5.0 & -0.77 [-0.91, -0.62] (30) & $<$0.001 - \\
+SwarmCDA & $E$=4 & 30 & 32.77 $\pm$ 0.47 & -0.79 $\pm$ 0.72 & 9.0 & -- & -- \\
+SwarmCDA-S (stable fitness) & $E$=4 & 30 & 32.11 $\pm$ 0.45 & -0.37 $\pm$ 0.54 & 8.9 & -0.66 [-0.84, -0.47] (30) & $<$0.001 - \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
