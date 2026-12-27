@@ -44,8 +44,14 @@ def normalized_im_terms(logits: torch.Tensor) -> Tuple[float, float]:
     )
 
 
-def is_norm_layer(m: nn.Module) -> bool:
+def is_bn_layer(m: nn.Module) -> bool:
     return isinstance(m, (nn.BatchNorm1d, nn.BatchNorm2d, nn.BatchNorm3d))
+
+
+def is_norm_layer(m: nn.Module) -> bool:
+    """Normalization layers whose affine parameters are adapted: BN (CNNs) and LayerNorm/GroupNorm (ViT),
+    as in Tent/EATA/SAR."""
+    return is_bn_layer(m) or isinstance(m, (nn.LayerNorm, nn.GroupNorm))
 
 
 def configure_norm_adaptation(model: nn.Module) -> nn.Module:
@@ -55,6 +61,7 @@ def configure_norm_adaptation(model: nn.Module) -> nn.Module:
     for m in model.modules():
         if is_norm_layer(m):
             m.requires_grad_(True)
+        if is_bn_layer(m):
             m.track_running_stats = False
             m.running_mean = None
             m.running_var = None
@@ -68,7 +75,7 @@ def configure_full_adaptation(model: nn.Module) -> nn.Module:
     model.train()
     model.requires_grad_(True)
     for m in model.modules():
-        if is_norm_layer(m):
+        if is_bn_layer(m):
             m.track_running_stats = False
             m.running_mean = None
             m.running_var = None

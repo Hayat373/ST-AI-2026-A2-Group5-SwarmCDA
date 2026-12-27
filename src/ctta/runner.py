@@ -23,11 +23,21 @@ import torch
 
 from .benchmarks import StreamDomain, StreamSpec
 from .common import BWD_COST, batches, sync
-from .methods import BNAdapt, CoTTA, CTTAMethod, EATA, OptimConfig, SHOTIM, SourceOnly, Tent
+from .methods import BNAdapt, CoTTA, CTTAMethod, EATA, OptimConfig, RoTTA, SAR, SHOTIM, SourceOnly, Tent
 from .swarm_online import SwarmCDAOnline, SwarmOnlineConfig
 
 OURS = "SwarmCDA (Ours)"
 MAIN_METHODS = ["Source-Only", "BN-Adapt", "Tent", "SHOT-IM", "EATA", "CoTTA", OURS]
+# Revision (pre-submission review): newer baselines and the stability-aware fitness (review experiment 4).
+STABLE = "SwarmCDA-S (stable fitness)"
+NEW_BASELINES = ["SAR", "RoTTA"]
+REVISION_METHODS = ["Source-Only", "BN-Adapt", "Tent", "SHOT-IM", "EATA", "CoTTA", "SAR", "RoTTA", OURS, STABLE,
+                    "Abl: Fixed weights (no PSO)"]
+# SwarmCDA-S: candidates are scored on the NEXT batch (out-of-sample), the fitness adds a prediction-stability
+# penalty (KL between the current and the candidate predictions), and the anchor weight has a floor of 0.5.
+VARIANTS = {
+    STABLE: dict(fitness="ent_div_stab", prequential=True, bounds=((0.0, 2.0), (0.0, 2.0), (0.5, 5.0))),
+}
 ABLATIONS = {
     "Abl: Entropy-only fitness": dict(fitness="entropy"),
     "Abl: Static PSO (no re-div)": dict(rediversify=False),
@@ -56,8 +66,11 @@ TUNE_VARIANTS = {
 
 @dataclass
 class Budget:
-    """`matched`: every adaptive method gets SwarmCDA's forward-pass equivalents per batch.
-    `default`: the hyper-parameters published by each method (1 step, CoTTA with 32 augs)."""
+    """`matched`: every adaptive method gets SwarmCDA's forward-pass equivalents per batch (Adam 1e-3 for all).
+    `default`: one gradient step per batch / CoTTA with 32 augmentations, but still Adam 1e-3 for every method
+               (the budget check of the first revision; results/ctta/<bench>/default).
+    `published`: each baseline as published: one step per batch, its own optimizer (EATA: SGD; Tent, SAR,
+               CoTTA on ImageNet: SGD), CoTTA with 32 augmentations; SAR and RoTTA with their own settings."""
 
     mode: str
     grad_steps: int
@@ -66,8 +79,8 @@ class Budget:
 
 
 def make_budget(mode: str, swarm_cfg: SwarmOnlineConfig) -> Budget:
-    if mode == "default":
-        return Budget("default", 1, 32)
+    if mode in ("default", "published"):
+        return Budget(mode, 1, 32)
     units = 1 + swarm_cfg.evals_per_batch + 2 * BWD_COST  # SwarmCDA: (1+E) fwd + 2 bwd
     steps = max(1, int(round(units / (1 + BWD_COST))))  # Tent/SHOT-IM/EATA: 1 fwd + 1 bwd per step
     cotta_aug = max(0, int(round(units - 3 - BWD_COST)))  # CoTTA: 3 fwd + 1 bwd + n_aug fwd
@@ -86,9 +99,38 @@ def cotta_n_aug(budget: Budget, spec: StreamSpec) -> int:
     return max(1, int(round((budget.units - 3 - BWD_COST) / f)))
 
 
+def published_optim(name: str, kind: str, base: OptimConfig, batch_size: int = 64) -> OptimConfig:
+    """Optimizer each baseline was published with. CIFAR: Adam 1e-3 (official Tent/CoTTA/RoTTA CIFAR code; SHOT-IM
+    and SAR follow the CTTA-benchmark convention). EATA: the only setting of the official code (github.com/mr-eggplant/
+    EATA, ImageNet-C): SGD, momentum 0.9, lr 0.00025 per 64 images, scaled linearly to the batch size
+    (0.00078 for batch 200), as in the EATA and SAR papers.
+    ImageNet (batch 64): Tent, SHOT-IM, SAR, EATA: SGD 0.00025, momentum 0.9; CoTTA: SGD 0.01; RoTTA: Adam 1e-3.
+    ImageNet with ViT-B/16 (kind "imagenet_vit"): Tent, SHOT-IM, SAR, EATA: SGD 0.001 per 64 images, momentum 0.9
+    (the ViT setting of the official SAR code, used there for all compared methods)."""
+    if kind == "imagenet_vit" and name in ("Tent", "SHOT-IM", "SAR", "EATA"):
+        return replace(base, method="sgd", lr=1e-3 * batch_size / 64, momentum=0.9)
+    imnet = kind.startswith("imagenet")
+    if name in ("Tent", "SHOT-IM", "SAR"):
+        return replace(base, method="sgd", lr=2.5e-4, momentum=0.9) if imnet else replace(base, method="adam", lr=1e-3)
+    if name == "EATA":
+        return replace(base, method="sgd", lr=2.5e-4 * batch_size / 64, momentum=0.9)
+    if name == "CoTTA":
+        return replace(base, method="sgd", lr=0.01, momentum=0.9) if imnet else replace(base, method="adam", lr=1e-3)
+    if name == "RoTTA":
+        return replace(base, method="adam", lr=1e-3)
+    return base
+
+
 def build_method(name: str, spec: StreamSpec, budget: Budget, swarm_cfg: SwarmOnlineConfig,
                  optim_cfg: OptimConfig, seed: int) -> CTTAMethod:
     m = spec.model
+    kind = getattr(spec, "kind", "cifar")
+    if budget.mode == "published" or name in NEW_BASELINES:
+        optim_cfg = published_optim(name, kind, optim_cfg, spec.batch_size)
+    if kind.startswith("imagenet") and name not in ("Tent", "SHOT-IM", "EATA", "CoTTA", "SAR", "RoTTA"):
+        # SwarmCDA family on ImageNet (batch 64, 1000 classes): Adam with the published ImageNet step size of
+        # Tent/EATA/SAR (2.5e-4) instead of the CIFAR 1e-3; fixed a priori, not tuned on ImageNet-C.
+        optim_cfg = replace(optim_cfg, method="adam", lr=2.5e-4)
     if name == "Source-Only":
         return SourceOnly(m)
     if name == "BN-Adapt":
@@ -102,11 +144,19 @@ def build_method(name: str, spec: StreamSpec, budget: Budget, swarm_cfg: SwarmOn
         # common CTTA benchmarks use 0.4 on CIFAR. With 0.05 on 10/65/100 classes almost every sample is
         # discarded as redundant and EATA barely adapts (0.2% of CIFAR-10-C samples in our first runs).
         d_margin = 0.05 if spec.num_classes >= 1000 else 0.4
-        return EATA(m, optim_cfg, spec.num_classes, spec.fisher_x, steps=budget.grad_steps, d_margin=d_margin)
+        fisher_alpha = 2000.0 if spec.num_classes >= 1000 else 1.0  # EATA's ImageNet value; CIFAR as before
+        return EATA(m, optim_cfg, spec.num_classes, spec.fisher_x, steps=budget.grad_steps, d_margin=d_margin,
+                    fisher_alpha=fisher_alpha)
+    if name == "SAR":
+        return SAR(m, optim_cfg, spec.num_classes)
+    if name == "RoTTA":
+        return RoTTA(m, optim_cfg, spec.num_classes, seed=seed)
     if name == "CoTTA":
         return CoTTA(m, optim_cfg, n_aug=cotta_n_aug(budget, spec), anchor_threshold=spec.cotta_ap, seed=seed)
     if name == OURS:
         return SwarmCDAOnline(m, optim_cfg, swarm_cfg, seed=seed, name=OURS)
+    if name in VARIANTS:
+        return SwarmCDAOnline(m, optim_cfg, replace(swarm_cfg, **VARIANTS[name]), seed=seed, name=name)
     if name in ABLATIONS:
         return SwarmCDAOnline(m, optim_cfg, replace(swarm_cfg, **ABLATIONS[name]), seed=seed, name=name)
     if name in DIAGNOSTICS:
@@ -128,14 +178,20 @@ def _accuracy(method: CTTAMethod, dom: StreamDomain, prep: Callable, bs: int) ->
     return 100.0 * correct / n
 
 
-def run_stream(method: CTTAMethod, spec: StreamSpec, device: torch.device) -> Dict[str, object]:
+def run_stream(method: CTTAMethod, spec: StreamSpec, device: torch.device, eval_matrix: bool = True,
+               max_batches: int = 0) -> Dict[str, object]:
+    """eval_matrix=False skips the held-out accuracy matrix (BWT / source forgetting are then NaN): used for
+    the long standard / gradual / recurring / ImageNet-C streams, where online error is the reported metric.
+    max_batches > 0 stops the stream after that many batches (pre-run check of the Kaggle notebooks only)."""
     T = len(spec.targets)
     cols = [spec.source] + spec.targets          # column 0 = source, 1..T = targets in order
     R = np.full((T + 1, T + 1), np.nan)
-    R[0, :] = [_accuracy(method, d, spec.prep, spec.batch_size) for d in cols]
+    acc = (lambda d: _accuracy(method, d, spec.prep, spec.batch_size)) if eval_matrix else (lambda d: float("nan"))
+    R[0, :] = [acc(d) for d in cols]
 
     per_domain_err: List[float] = []
     lat: List[float] = []
+    step: List[float] = []  # whole step incl. data loading: seconds per batch for the time estimates
     n_batches = 0
     boundaries: List[int] = []  # 1-based index of the first batch of every target domain
     for t, dom in enumerate(spec.targets, start=1):
@@ -146,6 +202,9 @@ def run_stream(method: CTTAMethod, spec: StreamSpec, device: torch.device) -> Di
         for s, e in batches(dom.stream_y.shape[0], spec.batch_size):
             if e - s < 2:  # BN needs >= 2 samples
                 continue
+            if max_batches and n_batches >= max_batches:
+                break
+            ts = time.perf_counter()
             x = spec.prep(dom.stream_x[s:e])
             sync(device)
             t0 = time.perf_counter()
@@ -155,14 +214,18 @@ def run_stream(method: CTTAMethod, spec: StreamSpec, device: torch.device) -> Di
             wrong += int((logits.argmax(1).cpu() != dom.stream_y[s:e]).sum())
             total += e - s
             n_batches += 1
+            step.append(time.perf_counter() - ts)
+        if total == 0 and max_batches and n_batches >= max_batches:
+            break
         per_domain_err.append(100.0 * wrong / max(1, total))
         # diagonal + source column every step; the full last row at the end
-        R[t, t] = _accuracy(method, dom, spec.prep, spec.batch_size)
-        R[t, 0] = _accuracy(method, spec.source, spec.prep, spec.batch_size)
+        R[t, t] = acc(dom)
+        R[t, 0] = acc(spec.source)
     for j in range(1, T):
-        R[T, j] = _accuracy(method, cols[j], spec.prep, spec.batch_size)
+        R[T, j] = acc(cols[j])
 
-    bwt = float(np.nanmean([R[T, j] - R[j, j] for j in range(1, T)])) if T > 1 else 0.0
+    diffs = np.array([R[T, j] - R[j, j] for j in range(1, T)], float)
+    bwt = float(np.nanmean(diffs)) if T > 1 and np.isfinite(diffs).any() else (0.0 if T <= 1 else float("nan"))
     if not np.isfinite(bwt):  # no eval split
         bwt = float("nan")
     lat_arr = np.asarray(lat[1:] if len(lat) > 1 else lat)  # drop the first (warm-up) batch
@@ -175,13 +238,16 @@ def run_stream(method: CTTAMethod, spec: StreamSpec, device: torch.device) -> Di
         "bwt": bwt,
         "forgetting": float(max(0.0, -bwt)) if np.isfinite(bwt) else float("nan"),
         "src_forgetting": float(R[0, 0] - R[T, 0]),
-        "acc_matrix": np.where(np.isnan(R), None, np.round(R, 3)).tolist(),
+        "acc_matrix": np.where(np.isnan(R), None, np.round(R, 3)).tolist() if eval_matrix else None,
+        "protocol": getattr(spec, "protocol", "paper"),
+        "rounds": getattr(spec, "rounds", 1),
         "latency_ms_mean": float(lat_arr.mean()),
         "latency_ms_std": float(lat_arr.std(ddof=1)) if len(lat_arr) > 1 else 0.0,
         "latency_ms_median": float(np.median(lat_arr)),
         "latency_ms_q25": float(np.percentile(lat_arr, 25)),
         "latency_ms_q75": float(np.percentile(lat_arr, 75)),
         "n_batches": n_batches,
+        "sec_per_batch": float(np.mean(step[1:] if len(step) > 1 else step)) if step else float("nan"),
         "domain_start_batches": boundaries,
         "fwd_per_batch": method.n_fwd / max(1, n_batches),
         "bwd_per_batch": method.n_bwd / max(1, n_batches),
