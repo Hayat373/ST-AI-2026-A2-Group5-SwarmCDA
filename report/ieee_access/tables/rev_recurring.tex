@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{CIFAR-100-C recurring shift: online error (\%) in the first, middle and last visit of the 15-corruption sequence (1,000 new images per corruption and visit). A positive last $-$ first difference means that the method degrades as the stream goes on (error accumulation or collapse).}
+\label{tab:rev-recurring}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccccc}
+\toprule
+Method & $n$ & Round 1 & Round 5 & Round 10 & Last $-$ first \\
+\midrule
+Source-Only & 4 & 47.04 & 46.85 & 46.68 & -0.36 \\
+BN-Adapt & 4 & 35.13 & 35.46 & 35.29 & +0.16 \\
+Tent & 4 & 33.01 & 53.16 & 91.42 & +58.41 \\
+SHOT-IM & 4 & 32.40 & 33.95 & 35.46 & +3.06 \\
+EATA & 4 & 32.72 & 31.41 & 32.02 & -0.70 \\
+CoTTA & 4 & 33.20 & 31.69 & 29.86 & -3.34 \\
+SAR & 4 & 32.57 & 46.50 & 77.22 & +44.65 \\
+RoTTA & 4 & 52.27 & 49.55 & 48.29 & -3.98 \\
+SwarmCDA & 4 & 32.45 & 34.04 & 35.11 & +2.65 \\
+SwarmCDA-S & 4 & 32.43 & 31.84 & 31.51 & -0.92 \\
+Fixed weights & 4 & 32.49 & 31.60 & 31.59 & -0.90 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

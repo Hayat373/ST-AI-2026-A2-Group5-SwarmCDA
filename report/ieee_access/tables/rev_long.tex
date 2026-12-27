@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Online error (\%) on the long streams, mean $\pm$ std over the domain orders that were run (a single number: canonical order only). 10k: all 10,000 images of every corruption at severity 5 (750 batches of 200); gradual: severity 1-2-3-4-5-4-3-2-1 within every corruption, 1,000 images per segment; recurring: the 15-corruption sequence visited 10 times with 1,000 new images per visit; ImageNet-C: ResNet-50, 5,000 images per corruption, batch 64; ViT-B/16: the same stream with a ViT-B/16 (LayerNorm parameters adapted; BN-Adapt and RoTTA need BN layers, CoTTA with 32 augmentations exceeds the compute limit: --). Bold: lowest mean error in the column.}
+\label{tab:rev-long}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Method & CIFAR-10-C 10k & CIFAR-100-C 10k & CIFAR-100-C gradual & CIFAR-100-C recurring & ImageNet-C & ImageNet-C ViT-B/16 \\
+\midrule
+Source-Only & 43.51 & 46.45 $\pm$ 0.00 & 33.68 $\pm$ 0.00 & 46.45 $\pm$ 0.00 & 81.82 $\pm$ 0.00 & 48.40 $\pm$ 0.00 \\
+BN-Adapt & 20.42 & 35.36 $\pm$ 0.00 & 30.05 $\pm$ 0.00 & 35.41 $\pm$ 0.00 & 68.31 $\pm$ 0.00 & -- \\
+Tent & 21.10 & 61.84 $\pm$ 4.34 & 34.69 $\pm$ 1.77 & 59.33 $\pm$ 1.43 & 61.50 $\pm$ 0.75 & 41.83 $\pm$ 0.18 \\
+SHOT-IM & 18.58 & 33.59 $\pm$ 0.50 & 28.13 $\pm$ 0.38 & 34.01 $\pm$ 0.07 & 62.23 $\pm$ 0.45 & 42.54 $\pm$ 0.49 \\
+EATA & 18.50 & 32.10 $\pm$ 0.48 & 26.68 $\pm$ 0.24 & 31.62 $\pm$ 0.10 & \textbf{58.84 $\pm$ 0.89} & \textbf{38.67 $\pm$ 0.11} \\
+CoTTA & \textbf{16.61} & 31.67 $\pm$ 0.28 & 27.32 $\pm$ 0.19 & \textbf{31.48 $\pm$ 0.06} & 65.61 $\pm$ 1.39 & -- \\
+SAR & 17.81 & 50.64 $\pm$ 3.34 & 32.07 $\pm$ 1.20 & 51.60 $\pm$ 2.74 & 60.92 $\pm$ 0.49 & 41.34 $\pm$ 0.28 \\
+RoTTA & 21.80 & 38.15 $\pm$ 1.19 & 30.90 $\pm$ 0.99 & 50.01 $\pm$ 1.84 & 69.78 $\pm$ 0.71 & -- \\
+SwarmCDA & 18.55 & 33.45 $\pm$ 0.71 & 27.84 $\pm$ 0.36 & 33.99 $\pm$ 0.46 & 63.42 $\pm$ 0.70 & 40.30 $\pm$ 0.38 \\
+SwarmCDA-S & 18.91 & \textbf{30.62 $\pm$ 0.25} & \textbf{26.42 $\pm$ 0.33} & 31.83 $\pm$ 0.18 & 60.05 $\pm$ 0.23 & 41.57 $\pm$ 0.53 \\
+Fixed weights & 19.37 & 30.82 $\pm$ 0.15 & 26.59 $\pm$ 0.06 & 31.82 $\pm$ 0.04 & 61.00 $\pm$ 0.14 & 43.34 $\pm$ 0.42 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
