@@ -44,9 +44,27 @@ PLAN = [("ctta/cifar10c/matched", MAIN + ABL, range(30)),
         # budget check: gradient baselines with one gradient step per batch
         ("ctta/cifar100c/default", ["Tent", "SHOT-IM", "EATA"], range(30)),
         ("ctta/office_home/default", ["Tent", "SHOT-IM", "EATA"], range(30))]
-OPTIONAL = {"ctta/office_home/default"}  # reported, but not required for "All planned runs are present."
+# Revision (notebooks/revision/): every baseline at its published setting, SAR, RoTTA,
+# SwarmCDA-S, standard 10k streams, gradual / recurring shifts, ImageNet-C.
+PUB10 = ["Tent", "SHOT-IM", "EATA", "CoTTA", "SAR", "RoTTA", "SwarmCDA-S (stable fitness)"]
+PUB100 = ["EATA", "CoTTA", "SAR", "RoTTA", "SwarmCDA-S (stable fitness)"]
+LONG = ["Source-Only", "BN-Adapt", "Tent", "SHOT-IM", "EATA", "CoTTA", "SAR", "RoTTA", "SwarmCDA (Ours)",
+        "SwarmCDA-S (stable fitness)", "Abl: Fixed weights (no PSO)"]
+VIT = ["Source-Only", "Tent", "SHOT-IM", "EATA", "SAR", "SwarmCDA (Ours)", "SwarmCDA-S (stable fitness)",
+       "Abl: Fixed weights (no PSO)"]
+REVISION = [("ctta/cifar10c/published", PUB10, range(10)),
+            ("ctta/cifar100c/published", PUB100, range(20)),
+            ("ctta/cifar100c_full/published", LONG, range(4)),
+            ("ctta/cifar10c_full/published", LONG, [0]),
+            ("ctta/cifar100c_gradual/published", LONG, range(2)),
+            ("ctta/cifar100c_recurring/published", LONG, range(2)),
+            ("ctta/imagenetc/published", LONG, range(3)),
+            ("ctta/imagenetc_vit/published", VIT, range(2))]
+PLAN += REVISION
+# reported, but not required for "All planned runs are present."
+OPTIONAL = {"ctta/office_home/default"} | {sub for sub, _, _ in REVISION}
 LEGACY_KEY = {"EATA": "eata_d_margin", "CoTTA": "cotta_n_aug"}
-RUN_RE = re.compile(r"(?:^|/)results/((?:ctta|ctta_latency)/[A-Za-z0-9_]+(?:/matched|/default)?/[a-z0-9_]+__perm\d+\.json)$")
+RUN_RE = re.compile(r"(?:^|/)results/((?:ctta|ctta_latency)/[A-Za-z0-9_]+(?:/matched|/default|/published)?/[a-z0-9_]+__perm\d+\.json)$")
 ENV_RE = re.compile(r"(?:^|/)results/(env_[A-Za-z0-9_-]+\.txt)$")
 
 
@@ -160,7 +178,8 @@ def main() -> None:
     done = coverage()
     print("\nAll planned runs are present." if done else
           "\nSome runs are missing: resume the notebook that covers them (finished runs are skipped).")
-    print("Next: python experiments/analyze_ctta.py --benchmarks cifar10c,cifar100c,office_home --budget matched")
+    print("Next: python experiments/analyze_ctta.py --benchmarks cifar10c,cifar100c,office_home --budget matched\n"
+          "      python experiments/analyze_revision.py        (revision tables: published settings, long streams)")
 
 
 if __name__ == "__main__":
