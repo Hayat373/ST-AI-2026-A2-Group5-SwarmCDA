@@ -172,7 +172,35 @@ zipfile.ZipFile(io.BytesIO(base64.b64decode(CODE_ZIP_B64))).extractall(PROJECT_D
 os.chdir(PROJECT_DIR)
 print("code unpacked in", PROJECT_DIR)
 if not os.environ.get("SIM_W"):
-    subprocess.run([sys.executable, "-m", "pip", "-q", "install", "git+https://github.com/RobustBench/robustbench.git"], check=True)
+    import socket, time
+    def _online(host):
+        try:
+            socket.create_connection((host, 443), timeout=10).close(); return True
+        except OSError:
+            return False
+    if not (_online("github.com") or _online("pypi.org")):
+        raise SystemExit("No internet access in this session: enable it and run again.")
+    _srcs = ["git+https://github.com/RobustBench/robustbench.git",
+             "https://github.com/RobustBench/robustbench/archive/refs/heads/master.zip",
+             "https://codeload.github.com/RobustBench/robustbench/zip/refs/heads/master"]
+    _ok = False
+    for _try in range(3):
+        for _src in _srcs:
+            print(f"installing RobustBench from {{_src}}", flush=True)
+            try:
+                _r = subprocess.run([sys.executable, "-m", "pip", "-q", "install", _src],
+                                    capture_output=True, text=True, timeout=15 * 60)
+            except subprocess.TimeoutExpired:
+                print("  timed out", flush=True); continue
+            if _r.returncode == 0:
+                _ok = True; break
+            print("  failed:", (_r.stderr or _r.stdout).strip()[-600:], flush=True)
+        if _ok:
+            break
+        time.sleep(30)
+    if not _ok:
+        raise SystemExit("RobustBench could not be installed (GitHub not reachable).")
+    print("RobustBench installed", flush=True)
 env = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
 keep = [l for l in env.splitlines() if re.match(r"(?i)(torch|torchvision|robustbench|numpy|scipy)\\b", l)]
 try:
@@ -223,8 +251,7 @@ for ds in DATASETS:
             subprocess.run(["unzip", "-q", "-o", zips[0], "-d", DATA], check=True)
         else:
             r = subprocess.run(["gdown", drive_id(OFFICE_LINK), "-O", "/tmp/officehome.zip"])
-            assert r.returncode == 0, ("Office-Home download failed: attach the Office-Home dataset with "
-                                       "+ Add Input (see step 2 at the top), then Save & Run All again.")
+            assert r.returncode == 0, "Office-Home download failed: attach the Office-Home dataset"
             subprocess.run(["unzip", "-q", "-o", "/tmp/officehome.zip", "-d", DATA], check=True)
         art = find_art(DATA)
         assert art, "Office-Home folders (Art, Clipart, Product, Real World) not found in the attachment."
@@ -238,9 +265,7 @@ print("datasets ready:", DATASETS)
 """
 
 MODEL_CELL = """
-# Download each CIFAR source model ONCE before the parallel runs (avoids download races).
-# If Google Drive blocks it ("Too many users have viewed or downloaded this file recently"): open the
-# printed link in a browser, download the .pt file, + Add Input -> Upload -> New Dataset with it, run again.
+# CIFAR source models (RobustBench), downloaded once before the parallel runs; an attached .pt file is used if present.
 for ds_c in [d for d in DATASETS if d.startswith("cifar")]:
     from torchvision import datasets as tvd
     (tvd.CIFAR10 if ds_c == "cifar10c" else tvd.CIFAR100)(root=DATA, train=False, download=True)
@@ -267,13 +292,12 @@ for ds_c in [d for d in DATASETS if d.startswith("cifar")]:
             print(f"model download failed (attempt {attempt + 1}/6), retrying in 2 min ...", flush=True)
             time.sleep(120)
     assert os.path.exists(mpath) and os.path.getsize(mpath) > 1_000_000, (
-        f"Google Drive is blocking the source-model download. Open https://drive.google.com/uc?id={gid} in a browser, "
-        f"download the file, rename it to {name}.pt, + Add Input -> Upload -> New Dataset with it, Save & Run All again.")
+        f"source-model download failed: get https://drive.google.com/uc?id={gid}, save it as {name}.pt and attach it")
     print("source model ready:", mpath)
 """
 
 CARRY_CELL = """
-# Continue an earlier version of THIS notebook: copy its finished runs (attached under /kaggle/input).
+# Resume: copy the finished runs of an attached earlier output of this notebook (they are skipped).
 def carry(rel, read):
     rel = rel.split("results/", 1)[-1]
     if not re.match(r"(ctta|ctta_latency)/.+__perm\\d+\\.json$", rel):
@@ -408,7 +432,7 @@ for t in tags + (["solo"] if os.path.exists(f"{{W}}/run_solo.log") else []):
         print(f"\\n--- {{t}}: an error occurred; last 30 log lines ---\\n" + "\\n".join(txt.splitlines()[-30:]))
 print(f"\\n{{done}} / {{total}} runs finished.")
 print("ALL RUNS FINISHED" if done >= total else
-      "NOT FINISHED: Edit -> + Add Input -> Your Work -> this notebook, then Save & Run All again (finished runs are kept).")
+      "NOT FINISHED: run again with this output attached (finished runs are skipped).")
 """
 
 ZIP_CELL = """
