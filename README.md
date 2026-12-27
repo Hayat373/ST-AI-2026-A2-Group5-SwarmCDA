@@ -14,9 +14,9 @@
 
 **Repository:** https://github.com/Hayat373/ST-AI-2026-A2-Group5-SwarmCDA
 
-**Zenodo:** this version (v2.0.0) [10.5281/zenodo.25462014](https://doi.org/10.5281/zenodo.25462014); first submission [10.5281/zenodo.24922036](https://doi.org/10.5281/zenodo.24922036)
+**Zenodo:** this version (v3.0.0) [10.5281/zenodo.25682301](https://doi.org/10.5281/zenodo.25682301); previous version (v2.0.0) [10.5281/zenodo.25462014](https://doi.org/10.5281/zenodo.25462014); first submission [10.5281/zenodo.24922036](https://doi.org/10.5281/zenodo.24922036)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25462014.svg)](https://doi.org/10.5281/zenodo.25462014)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25682301.svg)](https://doi.org/10.5281/zenodo.25682301)
 
 ### Group roster
 
@@ -280,9 +280,9 @@ python experiments/extract_features.py \
 
 **Repository:** https://github.com/Hayat373/ST-AI-2026-A2-Group5-SwarmCDA
 
-**Zenodo:** this version (v2.0.0) [10.5281/zenodo.25462014](https://doi.org/10.5281/zenodo.25462014); first submission [10.5281/zenodo.24922036](https://doi.org/10.5281/zenodo.24922036)
+**Zenodo:** this version (v3.0.0) [10.5281/zenodo.25682301](https://doi.org/10.5281/zenodo.25682301); previous version (v2.0.0) [10.5281/zenodo.25462014](https://doi.org/10.5281/zenodo.25462014); first submission [10.5281/zenodo.24922036](https://doi.org/10.5281/zenodo.24922036)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25462014.svg)](https://doi.org/10.5281/zenodo.25462014)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25682301.svg)](https://doi.org/10.5281/zenodo.25682301)
 
 ### Group roster
 
