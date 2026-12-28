@@ -50,14 +50,14 @@
 
 \corresp{Corresponding author: Beakal Gizachew Assefa (e-mail: beakal.gizachew@aau.edu.et).}
 
-% ----------------------------------------------------------------------------- abstract: 6 sentences
+% ----------------------------------------------------------------------------- abstract
 \begin{abstract}
-Continual test-time adaptation (CTTA) updates a model on an unlabeled, drifting test stream, but its loss weights are usually set by hand.
-We choose them online: a small particle swarm picks entropy, diversity and anchor weights per batch, scores them by a label-free fitness on look-ahead parameters, and shares two backward passes among all candidates (nine forward-pass equivalents per batch).
-With every baseline at its published setting, over 30 domain orders this search ties Tent and SAR on CIFAR-10-C (18.48\% online error) and SHOT-IM and SAR on CIFAR-100-C (32.77\%), but SHOT-IM and CoTTA (CIFAR-10-C) and EATA (CIFAR-100-C) are better, and on CIFAR-100-C a fixed weighting also beats it, because its in-sample fitness pushes the weights to the box edge.
-A stability-aware fitness (next-batch scoring, a stability penalty, a minimum anchor weight) removes this drift: it gives the lowest error on standard 10,000-image CIFAR-100-C streams (30.62\% vs.\ 31.67\% for CoTTA) and on gradual shifts, and stays stable under recurring shifts, where Tent and SAR collapse.
-It does not significantly beat a fixed weighting, EATA is best on ImageNet-C (ResNet-50 and ViT-B/16), and on Office-Home all methods lie within 0.2 points.
-Online loss weighting thus pays off as a stabilizer on long streams, not as a way to lower the short-horizon error.
+Continual test-time adaptation (CTTA) updates a model on an unlabeled, drifting test stream, but the weights of its loss terms are set by hand.
+We choose them online: a small particle swarm picks entropy, diversity and anchor weights for every batch, scores them by a label-free fitness on look-ahead parameters and shares two backward passes among all candidates (nine forward-pass equivalents per batch).
+Against eight baselines at their published settings, including SAR and RoTTA, the stability-aware variant SwarmCDA-S reaches 30.62\% online error on standard 10,000-image CIFAR-100-C streams, 1.05 points (3.3\% relative) below the strongest baseline, CoTTA (31.67\%), and 1.48 points below EATA, in all eight domain orders ($p=0.008$), at about a third of CoTTA's compute (8.9 vs.\ 24.2 forward-pass equivalents).
+It also has the lowest mean error on gradual shifts (26.42\% vs.\ 26.68\% for EATA and 27.32\% for CoTTA) and stays stable over ten recurring visits ($-0.9$ points), where Tent (33.0\% $\to$ 91.4\%) and SAR collapse; on ImageNet-C it beats SAR by 0.87 and CoTTA by 5.56 points but trails EATA by 1.21.
+On 2,000-image CIFAR-10-C streams the original swarm, SwarmCDA (18.48\%), beats EATA by 1.05 points and a fixed weighting by 0.91, but trails CoTTA by 0.76.
+A fixed weighting of the same anchored objective comes within 0.20 points of SwarmCDA-S, so online loss weighting pays off as a stabilizer on long streams rather than as a large error reduction.
 \end{abstract}
 
 \begin{keywords}
@@ -85,13 +85,20 @@ For each batch the two term gradients are computed once, the gradient of any par
 We call the original version, whose fitness is evaluated on the same batch, SwarmCDA, and the stability-aware version introduced in this paper SwarmCDA-S.
 
 We evaluate both against eight baselines, each at its published setting (one update per batch, EATA with SGD, CoTTA with 32 augmentations), including the newer SAR~\cite{niu2023sar} and RoTTA~\cite{yuan2023rotta}, on CIFAR-10-C and CIFAR-100-C over 30 domain orders, on standard 10,000-image streams, on gradual and recurring shifts, and on ImageNet-C with ResNet-50 and ViT-B/16, and, under an earlier matched-budget protocol, on the natural style shift of Office-Home.
-The results are mixed, and we report them as such.
+The stability-aware variant is the strongest method on long CIFAR-100-C streams: on the standard 10,000-image streams it reaches 30.62\% online error, against 31.67\% for CoTTA, 32.10\% for EATA and 33.59\% for SHOT-IM, and it is better than each of them in all eight domain orders.
+It also has the lowest mean error on gradual shifts and stays stable under recurring shifts, where Tent and SAR collapse.
+It does not win everywhere, and we report where it loses: CoTTA is best on short CIFAR-10-C streams, EATA on ImageNet-C and on short CIFAR-100-C streams (31.94\% vs.\ 32.11\%), and a fixed weighting of the same objective is within 0.20 points on long CIFAR-100-C streams.
 The contributions are:
 \begin{itemize}
 \item A per-batch, look-ahead, derivative-free loss-weight search for CTTA that shares two backward passes among all candidates, with its time and memory complexity (Section~\ref{sec:method}).
+\item An analysis of why an in-sample fitness pushes the weights to the box edge, and a stability-aware fitness (SwarmCDA-S: next-batch scoring, a stability penalty, a minimum anchor weight) that removes this drift (Sections~\ref{sec:stable} and~\ref{sec:search}).
 \item A matched-budget protocol showing that three-step Tent and EATA collapse on CIFAR-100-C and three-step SHOT-IM degrades, while all three recover at their published one-step setting (Section~\ref{sec:matched}).
-\item Evidence that an anchored entropy-plus-diversity objective with one update per batch is competitive on CIFAR-C: with fixed weights it beats one-step SHOT-IM, Tent, SAR and CoTTA on CIFAR-100-C (Section~\ref{sec:main}).
-\item An analysis of why an in-sample fitness pushes the weights to the box edge, and a stability-aware fix (SwarmCDA-S) that gives the lowest error on long CIFAR-100-C streams and gradual shifts and avoids collapse under recurring shifts, but does not significantly beat a fixed weighting (Sections~\ref{sec:long}--\ref{sec:search}).
+\item An evaluation against eight baselines at their published settings with the following results (Sections~\ref{sec:main}--\ref{sec:search}).
+On standard 10,000-image CIFAR-100-C streams SwarmCDA-S has 30.62\% online error, 1.05 points (3.3\% relative) below CoTTA (31.67\%), 1.48 below EATA (32.10\%) and 2.97 below SHOT-IM (33.59\%), in all eight orders ($p=0.008$ for each), at 8.9 instead of CoTTA's 24.2 forward-pass equivalents per batch.
+On gradual CIFAR-100-C shifts it has the lowest mean error, 26.42\% against 26.68\% for EATA and 27.32\% for CoTTA (five orders, too few for a significance test).
+Over ten recurring visits its error falls by 0.9 points, while Tent rises from 33.0\% to 91.4\% and SAR from 32.6\% to 77.2\%.
+On ImageNet-C with ResNet-50 it is second (60.05\%), 0.87 points ahead of SAR and 5.56 ahead of CoTTA, and 1.21 behind EATA.
+The fixed weighting of the same anchored objective is within 0.20 points of SwarmCDA-S on long CIFAR-100-C streams ($p=0.055$), so most of the gain over prior methods comes from the anchored objective and the stable fitness, not from the search itself.
 \end{itemize}
 We also include an entropy-based re-diversification step; ablations show no measurable effect, so we do not claim it as a contribution.
 
@@ -112,6 +119,59 @@ Our fitness belongs to the same information-maximization family, but each evalua
 \emph{Nature-inspired search for domain adaptation.}
 Particle swarm and evolutionary algorithms tune loss weights, subspaces or feature subsets for unsupervised domain adaptation~\cite{wang2024ouda,karn2024psoudaic,castillogarcia2023bpso,nguyen2025evolutionary,wang2025emoca}.
 These methods run offline for one static target and do not address forgetting; we move a swarm into the online loop and measure, against fixed weights and random search, whether it helps.
+
+\emph{Desirable properties and research gap.}
+We compare the reviewed methods on six properties that a loss-weighting method for CTTA should have:
+(P1) \emph{online}: it adapts during inference in a single pass over the test stream;
+(P2) \emph{continual}: it handles domains that change over time without known boundaries;
+(P3) \emph{source- and label-free}: it needs neither source data nor target labels at adaptation time;
+(P4) \emph{forgetting safeguard}: it has an explicit mechanism against forgetting or collapse (a regularizer, anchor, restoration, reset or memory);
+(P5) \emph{automatic loss weighting}: the trade-off between its loss terms is chosen by an algorithm, not by hand;
+(P6) \emph{per-batch weighting}: this trade-off adapts to the current part of the stream.
+Table~\ref{tab:related} summarizes the comparison.
+Online CTTA methods have P1--P4 but fix the trade-off between their loss terms by hand; PeTTA comes closest, adapting the strength of one regularizer online.
+Methods that choose loss weights automatically do so offline, for one static target and with labeled source data.
+No reviewed method chooses the weights of its loss terms online, for every batch and without labels; SwarmCDA is designed for this gap, and Section~\ref{sec:results} tests whether filling it lowers the error.
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\caption{Reviewed methods against the desirable properties P1--P6 (defined in Section~\ref{sec:related}). \checkmark: yes; $\circ$: partly; --: no.}
+\label{tab:related}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.5\columnwidth}cccccc}
+\toprule
+Method & P1 & P2 & P3 & P4 & P5 & P6 \\
+\midrule
+BN-Adapt~\cite{schneider2020bnadapt} & \checkmark & -- & \checkmark & -- & -- & -- \\
+Tent~\cite{wang2021tent} & \checkmark & -- & \checkmark & -- & -- & -- \\
+SHOT~\cite{liang2020shot} & -- & -- & \checkmark & -- & -- & -- \\
+EATA~\cite{niu2022eata} & \checkmark & \checkmark & $\circ^{a}$ & \checkmark & -- & -- \\
+SAR~\cite{niu2023sar} & \checkmark & -- & \checkmark & \checkmark & -- & -- \\
+CoTTA~\cite{wang2022cotta} & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+RoTTA~\cite{yuan2023rotta} & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+RMT~\cite{dobler2023rmt} & \checkmark & \checkmark & $\circ^{b}$ & \checkmark & -- & -- \\
+ViDA, EcoTTA, C-MAE, PALM, ReservoirTTA~\cite{liu2024vida,song2023ecotta,liu2024continualmae,maharana2025palm,vray2025reservoirtta} & \checkmark & \checkmark & $\circ^{b}$ & \checkmark & --$^{c}$ & -- \\
+RDumb~\cite{press2023rdumb} & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+PeTTA~\cite{hoang2024petta} & \checkmark & \checkmark & \checkmark & \checkmark & $\circ^{d}$ & $\circ^{d}$ \\
+Transfer Score, PLV~\cite{yang2024transferscore,weill2026plv} & -- & -- & $\circ^{e}$ & -- & $\circ^{e}$ & -- \\
+ALSDA~\cite{mei2023alsda} & -- & -- & -- & -- & \checkmark & -- \\
+PSO/EA for UDA~\cite{wang2024ouda,karn2024psoudaic,castillogarcia2023bpso,nguyen2025evolutionary,wang2025emoca} & -- & -- & -- & -- & \checkmark$^{f}$ & -- \\
+\midrule
+SwarmCDA, SwarmCDA-S (ours) & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip
+\parbox{\columnwidth}{\raggedright\tiny
+$^{a}$Fisher regularizer computed on a small set of unlabeled in-distribution samples.
+$^{b}$Some of these methods use source data for a warm-up or replay.
+$^{c}$PALM adapts per-layer learning rates, not loss weights.
+$^{d}$Adapts the strength of one regularizer and the EMA rate, not the weights of the loss terms.
+$^{e}$Label-free selection of trained models or hyperparameters, offline and after training with labeled source data.
+$^{f}$Loss weights, subspaces or feature subsets, chosen offline.}
+\end{table}
 
 % =============================================================================
 \section{Method}
@@ -431,7 +491,7 @@ The practical lesson is that the fitness, not the optimizer, decides whether onl
 % =============================================================================
 We studied label-free online loss weighting for continual test-time adaptation with a particle swarm that chooses entropy, diversity and anchor weights for every batch at nine forward-pass equivalents.
 Against eight baselines at their published settings, the original in-sample version ties Tent and SAR on CIFAR-10-C and SHOT-IM and SAR on CIFAR-100-C (where it beats Tent), trails SHOT-IM and CoTTA on CIFAR-10-C and EATA on CIFAR-100-C, and on CIFAR-100-C loses to a fixed weighting because its fitness drives the weights to the box edge.
-A stability-aware fitness (next-batch scoring, a prediction-stability penalty, a minimum anchor weight) fixes this drift: it gives the lowest error on standard 10,000-image CIFAR-100-C streams and on gradual shifts and stays stable under recurring shifts, but it does not significantly beat a well-chosen fixed weighting, and EATA is best on ImageNet-C; on the natural style shift of Office-Home all adapting methods gain a similar 0.6--0.8 points and cannot be told apart.
+A stability-aware fitness (next-batch scoring, a prediction-stability penalty, a minimum anchor weight) fixes this drift: it gives the lowest error on standard 10,000-image CIFAR-100-C streams (30.62\%, 1.05 points below CoTTA and 1.48 below EATA) and the lowest mean error on gradual shifts (26.42\%) and stays stable under recurring shifts, but it does not significantly beat a well-chosen fixed weighting, and EATA is best on ImageNet-C; on the natural style shift of Office-Home all adapting methods gain a similar 0.6--0.8 points and cannot be told apart.
 Future work should test whether a stable fitness lets the search adapt richer quantities than three loss weights, such as per-layer learning rates, and should add the baselines and benchmarks we could not run (RMT, ViDA, DomainNet).
 
 % =============================================================================

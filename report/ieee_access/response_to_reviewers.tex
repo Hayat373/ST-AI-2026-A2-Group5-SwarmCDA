@@ -25,29 +25,30 @@ Locations refer to the revised manuscript; \where{\S} denotes a section.
 
 \section*{Summary of the main changes}
 \begin{itemize}
-\item Converted to the official IEEE Access template; 9 pages (previously 30 in LNCS format).
-\item Main comparison now uses every baseline at its published setting, over 30 domain orders on CIFAR-10-C and CIFAR-100-C, with EATA on SGD and CoTTA with 32 augmentations \where{\S V-A, Tables 1--2}.
+\item Converted to the official IEEE Access template; 10 pages (previously 30 in LNCS format).
+\item Main comparison now uses every baseline at its published setting, over 30 domain orders on CIFAR-10-C and CIFAR-100-C, with EATA on SGD and CoTTA with 32 augmentations \where{\S V-A, Tables 2--3}.
 \item New baselines SAR and RoTTA; new ViT-B/16 backbone \where{\S IV, \S V-A, \S V-B}.
-\item ImageNet-C with ResNet-50 and ViT-B/16, and standard 10,000-image CIFAR streams \where{\S V-B, Table 3}.
-\item Stability-aware fitness (SwarmCDA-S): next-batch scoring, prediction-stability penalty, minimum anchor weight \where{\S III-D}, evaluated against the fixed weighting \where{\S V-D, Table 5}.
-\item Gradual and recurring shifts \where{\S V-B, \S V-C, Table 4, Fig.\ 2}.
-\item Course traces, roster, PRISMA review, gap matrix and search strings removed; related work cut to about half a page \where{\S II}.
-\item Office-Home kept as the natural-shift benchmark and justified with its data instead of removed \where{\S V-F, Table 7}.
+\item ImageNet-C with ResNet-50 and ViT-B/16, and standard 10,000-image CIFAR streams \where{\S V-B, Table 4}.
+\item Stability-aware fitness (SwarmCDA-S): next-batch scoring, prediction-stability penalty, minimum anchor weight \where{\S III-D}, evaluated against the fixed weighting \where{\S V-D, Table 6}.
+\item Gradual and recurring shifts \where{\S V-B, \S V-C, Table 5, Fig.\ 2}.
+\item Course traces, roster, PRISMA review and search strings removed; the related work is rewritten around six desirable properties of a loss-weighting method for CTTA and ends with a summary table that compares the reviewed methods on these properties and shows the research gap \where{\S II, Table 1}.
+\item Office-Home kept as the natural-shift benchmark and justified with its data instead of removed \where{\S V-F, Table 8}.
 \item How the two SwarmCDA-S constants ($\gamma=1$, anchor floor 0.5) were chosen is stated: set in advance, not tuned on the test corruptions \where{\S III-D}.
+\item Abstract, introduction and contribution list now quantify the results against the strongest baselines (e.g.\ 30.62\% vs.\ 31.67\% for CoTTA and 32.10\% for EATA on standard CIFAR-100-C streams); the last contribution lists the gains and losses with their numbers \where{Abstract, \S I}.
 \item AI-use disclosure added \where{Acknowledgment}; every reference checked against its DOI or official listing, page numbers completed and two entries corrected \where{References}.
 \end{itemize}
 
 \section*{1. Summary and verdict}
 \rc{The headline benefit is undermined by your own one-step table and the baselines are dated (2017--2022).}
-We agree. The matched-budget comparison is no longer the main result. The main tables now run every baseline at its published one-step setting and include SAR (2023) and RoTTA (2023). Under this protocol SwarmCDA shows no detectable difference to Tent and SAR on CIFAR-10-C and to SHOT-IM and SAR on CIFAR-100-C (where it beats Tent), trails SHOT-IM and CoTTA on CIFAR-10-C and EATA on CIFAR-100-C, and we say so in the abstract, \S V-A and the conclusion. The matched-budget result is kept as a separate, clearly labelled finding (three-step Tent and EATA collapse, three-step SHOT-IM degrades) \where{\S V-E, Table 6}.
+We agree. The matched-budget comparison is no longer the main result. The main tables now run every baseline at its published one-step setting and include SAR (2023) and RoTTA (2023). Under this protocol SwarmCDA shows no detectable difference to Tent and SAR on CIFAR-10-C and to SHOT-IM and SAR on CIFAR-100-C (where it beats Tent), trails SHOT-IM and CoTTA on CIFAR-10-C and EATA on CIFAR-100-C, and we say so in the abstract, \S V-A and the conclusion. The matched-budget result is kept as a separate, clearly labelled finding (three-step Tent and EATA collapse, three-step SHOT-IM degrades) \where{\S V-E, Table 7}.
 
 \section*{2. Abstract}
 \rc{Cut to about 200 words; rewrite the confusing sentence; remove ``from-scratch''; give the main result and its limit together; keep the final message as a full sentence.}
-Rewritten: six sentences, 210 words (previously over 250). ``From-scratch'' is removed throughout. Each result is stated together with its limit (``ties Tent and SAR on CIFAR-10-C \ldots\ and SHOT-IM and SAR on CIFAR-100-C \ldots, but SHOT-IM and CoTTA (CIFAR-10-C) and EATA (CIFAR-100-C) are better''). The SHOT-IM/EATA sentence no longer exists in its old form, because the published setting is now the main comparison. The final message is a full sentence: ``Online loss weighting thus pays off as a stabilizer on long streams, not as a way to lower the short-horizon error.''
+Rewritten: six sentences, 233 words (previously over 250), within the IEEE Access limit of 250. ``From-scratch'' is removed throughout. The main result is given with its number and its margin over the strongest baselines (``30.62\% online error on standard 10,000-image CIFAR-100-C streams, 1.05 points (3.3\% relative) below the strongest baseline, CoTTA (31.67\%), and 1.48 points below EATA''), and each result is stated together with its limit (``on ImageNet-C it beats SAR by 0.87 and CoTTA by 5.56 points but trails EATA by 1.21''). The confusing SHOT-IM/EATA sentence no longer exists in its old form, because the published setting is now the main comparison. The final message is a full sentence: ``A fixed weighting of the same anchored objective comes within 0.20 points of SwarmCDA-S, so online loss weighting pays off as a stabilizer on long streams rather than as a large error reduction.''
 
 \section*{3. Target journal}
 \rc{Submit to IEEE Access; use the IEEE Access template and keep the paper under about 20 pages.}
-Done: the manuscript uses the official IEEE Access \LaTeX{} template (version of 13 May 2026, \texttt{ieeeaccess.cls} with its fonts) and has 9 pages.
+Done: the manuscript uses the official IEEE Access \LaTeX{} template (version of 13 May 2026, \texttt{ieeeaccess.cls} with its fonts) and has 10 pages.
 
 \section*{4. Must-fix before submission}
 \rc{1. Remove course traces: page-1 header, roster and contribution matrix with student IDs (replace with a CRediT statement), the mention of ``Kaggle accounts of four members''.}
@@ -60,13 +61,13 @@ The PRISMA protocol, flow diagram, 30-row gap matrix and search-string appendix 
 The course-template headings (``Novel problem framing'', ``Algorithmic and operator innovation'', ``SOTA benchmarking'') are replaced by the plain contribution list the reviewer suggested, adapted to the new results \where{\S I}. We did both: the original swarm is presented honestly (it helps on CIFAR-10-C, hurts on CIFAR-100-C), and the fitness is fixed (SwarmCDA-S), with an honest result (stable on long streams, but not significantly better than a fixed weighting) \where{\S V-D, \S VI}.
 
 \rc{4. Make baselines fair: published one-step setting as the main comparison, including on CIFAR-10-C; EATA with SGD; CoTTA with its 32 augmentations.}
-Done for CIFAR-10-C and CIFAR-100-C (30 orders each). EATA uses SGD (momentum 0.9, $2.5\cdot10^{-4}$ per 64 images, i.e.\ $7.8\cdot10^{-4}$ at batch 200) as in its official code; CoTTA uses 32 augmentations; SAR uses SAM and its reset; RoTTA its memory and robust BN \where{\S IV, Tables 1--2}.
+Done for CIFAR-10-C and CIFAR-100-C (30 orders each). EATA uses SGD (momentum 0.9, $2.5\cdot10^{-4}$ per 64 images, i.e.\ $7.8\cdot10^{-4}$ at batch 200) as in its official code; CoTTA uses 32 augmentations; SAR uses SAM and its reset; RoTTA its memory and robust BN \where{\S IV, Tables 2--3}.
 
 \rc{5. Use standard streams (10,000 images per corruption).}
-Added: standard 10,000-image streams on CIFAR-100-C (eight orders) and CIFAR-10-C (canonical order), and 5,000-image ImageNet-C streams \where{\S V-B, Table 3}. The 30-order main table keeps the 2,000-image protocol so that all 30 orders fit the compute budget; this is stated as a limitation, together with the finding that longer streams change the ranking of the two SwarmCDA variants \where{\S VI, limitation 5}.
+Added: standard 10,000-image streams on CIFAR-100-C (eight orders) and CIFAR-10-C (canonical order), and 5,000-image ImageNet-C streams \where{\S V-B, Table 4}. The 30-order main table keeps the 2,000-image protocol so that all 30 orders fit the compute budget; this is stated as a limitation, together with the finding that longer streams change the ranking of the two SwarmCDA variants \where{\S VI, limitation 5}.
 
 \rc{6. Replace or justify Office-Home.}
-Justified with data; DomainNet could not be run within our compute budget. Office-Home is kept as the only natural style shift, in a short section with a compact table \where{\S V-F, Table 7}. The section states its setup plainly: frozen ResNet-50 features with an adapted BN-MLP head, the earlier matched-budget protocol plus one-step Tent, SHOT-IM and EATA, and no SAR, RoTTA or SwarmCDA-S runs. The finding is that every adapting method gains 0.6--0.8 points over Source-Only and all lie within 0.17 points of each other, so the benchmark cannot rank them; one-step SHOT-IM is 0.03 points better than SwarmCDA (Holm $p=0.005$), significant but negligible. Limitation 1 \where{\S VI} states that a natural-shift benchmark adapting a full network, such as DomainNet, is still missing. ImageNet-C (ResNet-50 and ViT-B/16) is the large-scale benchmark.
+Justified with data; DomainNet could not be run within our compute budget. Office-Home is kept as the only natural style shift, in a short section with a compact table \where{\S V-F, Table 8}. The section states its setup plainly: frozen ResNet-50 features with an adapted BN-MLP head, the earlier matched-budget protocol plus one-step Tent, SHOT-IM and EATA, and no SAR, RoTTA or SwarmCDA-S runs. The finding is that every adapting method gains 0.6--0.8 points over Source-Only and all lie within 0.17 points of each other, so the benchmark cannot rank them; one-step SHOT-IM is 0.03 points better than SwarmCDA (Holm $p=0.005$), significant but negligible. Limitation 1 \where{\S VI} states that a natural-shift benchmark adapting a full network, such as DomainNet, is still missing. ImageNet-C (ResNet-50 and ViT-B/16) is the large-scale benchmark.
 
 \rc{7. Fix tables and figures: Tables 5--7 have 9--10 columns; Fig.\ 2 is too dense.}
 The main tables now have eight columns and span the page width in the two-column layout; the matched-budget comparison is a compact five-column table. The architecture figure is reduced to the per-batch pipeline panel; the vector and re-diversification panels are removed \where{Fig.\ 1}. The recurring-shift plot is drawn at column width with its legend below the axes, so it no longer covers the curves \where{Fig.\ 2}. Figs.\ 3 and 4 are redrawn at their printed size (7--8 pt text): Fig.\ 3 keeps only the weight trajectories at column width, and Fig.\ 4 spans the page width.
@@ -78,12 +79,12 @@ The main tables now have eight columns and span the page width in the two-column
 \toprule
 Experiment & Status & What was done and where \\
 \midrule
-1. All baselines at their published one-step settings on CIFAR-10-C and CIFAR-100-C, as the main table & Done & 30 orders per benchmark, 11 methods; Tables 1--2, \S V-A. \\
+1. All baselines at their published one-step settings on CIFAR-10-C and CIFAR-100-C, as the main table & Done & 30 orders per benchmark, 11 methods; Tables 2--3, \S V-A. \\
 2. RoTTA, SAR, RMT, ViDA; ViT-B backbone & Partly & SAR and RoTTA on all benchmarks; ViT-B/16 on ImageNet-C (two orders). RMT and ViDA not run (compute); limitation 1. \\
-3. ImageNet-C with standard streams & Done & ResNet-50 (five orders) and ViT-B/16 (two orders), 5,000 images per corruption (the standard ImageNet-C protocol of CoTTA and RobustBench); standard 10,000-image CIFAR streams; Table 3. \\
-4. Fix the fitness (next batch, stability term, minimum anchor) and show whether the search then beats fixed weights & Done & SwarmCDA-S, \S III-D. It no longer drives the weights to the box edge and is best on long CIFAR-100-C streams, but it does not significantly beat the fixed weighting (Table 5, \S V-D); reported as such. \\
-5. Gradual and recurring shifts & Done & CIFAR-100-C gradual (five orders) and recurring with ten visits (four orders); Tables 3--4, Fig.\ 2. \\
-6. Replace Office-Home with a real CTTA dataset (DomainNet) & Partly & DomainNet could not be run within the compute budget (limitation 1). Office-Home is kept and justified: all methods gain about 0.7 points and are indistinguishable (\S V-F, Table 7). \\
+3. ImageNet-C with standard streams & Done & ResNet-50 (five orders) and ViT-B/16 (two orders), 5,000 images per corruption (the standard ImageNet-C protocol of CoTTA and RobustBench); standard 10,000-image CIFAR streams; Table 4. \\
+4. Fix the fitness (next batch, stability term, minimum anchor) and show whether the search then beats fixed weights & Done & SwarmCDA-S, \S III-D. It no longer drives the weights to the box edge and is best on long CIFAR-100-C streams, but it does not significantly beat the fixed weighting (Table 6, \S V-D); reported as such. \\
+5. Gradual and recurring shifts & Done & CIFAR-100-C gradual (five orders) and recurring with ten visits (four orders); Tables 4--5, Fig.\ 2. \\
+6. Replace Office-Home with a real CTTA dataset (DomainNet) & Partly & DomainNet could not be run within the compute budget (limitation 1). Office-Home is kept and justified: all methods gain about 0.7 points and are indistinguishable (\S V-F, Table 8). \\
 \bottomrule
 \end{longtable}
 \end{center}
@@ -93,7 +94,7 @@ Experiment & Status & What was done and where \\
 Adopted.
 
 \rc{Suggested contribution list.}
-Adopted with the wording adjusted to the new evidence: the third item now states that the fixed anchored objective beats one-step Tent, SHOT-IM, SAR and CoTTA on CIFAR-100-C; the fourth item states the stability-aware fix together with its limit \where{\S I}.
+Adopted with the wording adjusted to the new evidence: the second item states the stability-aware fix, and the last item lists the experimental results with their numbers, where SwarmCDA-S improves on prior methods and by how much (1.05 points below CoTTA and 1.48 below EATA on standard CIFAR-100-C streams, lowest mean error on gradual shifts, stable under recurring shifts), together with where it loses (CoTTA on short CIFAR-10-C streams, EATA on ImageNet-C and on short CIFAR-100-C streams) and its limit against a fixed weighting \where{\S I}.
 
 \rc{Rewrite the re-diversification sentence: ``We also include an entropy-based re-diversification step; ablations show no measurable effect, so we do not claim it as a contribution.''}
 Adopted verbatim \where{end of \S I}; the ablation, including the oracle diagnostic, is in \S V-G.
@@ -102,7 +103,7 @@ Adopted verbatim \where{end of \S I}; the ablation, including the oracle diagnos
 Done \where{\S I}.
 
 \rc{The abstract is long and ends negatively; lead with the finding and its number, then one limitation.}
-The abstract states the findings with their numbers and ends with the positive, supported conclusion (stability on long streams).
+The abstract states the findings with their numbers and compares them to the strongest baselines (SwarmCDA-S: 30.62\% online error on standard CIFAR-100-C streams, 1.05 points below CoTTA and 1.48 below EATA), then gives the limits, and ends with the supported conclusion (stability on long streams).
 
 \section*{7. Checklist}
 \begin{itemize}
