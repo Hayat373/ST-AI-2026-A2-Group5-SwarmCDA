@@ -57,7 +57,7 @@ We choose them online: a small particle swarm picks entropy, diversity and ancho
 Against eight baselines at their published settings, including SAR and RoTTA, the stability-aware variant SwarmCDA-S reaches 30.62\% online error on standard 10,000-image CIFAR-100-C streams, 1.05 points (3.3\% relative) below the strongest baseline, CoTTA (31.67\%), and 1.48 points below EATA, in all eight domain orders ($p=0.008$), at about a third of CoTTA's compute (8.9 vs.\ 24.2 forward-pass equivalents).
 It also has the lowest mean error on gradual shifts (26.42\% vs.\ 26.68\% for EATA and 27.32\% for CoTTA) and stays stable over ten recurring visits ($-0.9$ points), where Tent (33.0\% $\to$ 91.4\%) and SAR collapse; on ImageNet-C it beats SAR by 0.87 and CoTTA by 5.56 points but trails EATA by 1.21.
 On 2,000-image CIFAR-10-C streams the original swarm, SwarmCDA (18.48\%), beats EATA by 1.05 points and a fixed weighting by 0.91, but trails CoTTA by 0.76.
-A fixed weighting of the same anchored objective comes within 0.20 points of SwarmCDA-S, so online loss weighting pays off as a stabilizer on long streams rather than as a large error reduction.
+A fixed weighting of the same anchored objective comes within 0.20 points of SwarmCDA-S, with no detectable difference ($p=0.055$), so online loss weighting pays off as a stabilizer on long streams rather than as a large error reduction.
 \end{abstract}
 
 \begin{keywords}
@@ -85,9 +85,9 @@ For each batch the two term gradients are computed once, the gradient of any par
 We call the original version, whose fitness is evaluated on the same batch, SwarmCDA, and the stability-aware version introduced in this paper SwarmCDA-S.
 
 We evaluate both against eight baselines, each at its published setting (one update per batch, EATA with SGD, CoTTA with 32 augmentations), including the newer SAR~\cite{niu2023sar} and RoTTA~\cite{yuan2023rotta}, on CIFAR-10-C and CIFAR-100-C over 30 domain orders, on standard 10,000-image streams, on gradual and recurring shifts, and on ImageNet-C with ResNet-50 and ViT-B/16, and, under an earlier matched-budget protocol, on the natural style shift of Office-Home.
-The stability-aware variant is the strongest method on long CIFAR-100-C streams: on the standard 10,000-image streams it reaches 30.62\% online error, against 31.67\% for CoTTA, 32.10\% for EATA and 33.59\% for SHOT-IM, and it is better than each of them in all eight domain orders.
+The stability-aware variant has the lowest error on long CIFAR-100-C streams: on the standard 10,000-image streams it reaches 30.62\% online error, against 31.67\% for CoTTA, 32.10\% for EATA and 33.59\% for SHOT-IM, and it is better than each of them in all eight domain orders.
 It also has the lowest mean error on gradual shifts and stays stable under recurring shifts, where Tent and SAR collapse.
-It does not win everywhere, and we report where it loses: CoTTA is best on short CIFAR-10-C streams, EATA on ImageNet-C and on short CIFAR-100-C streams (31.94\% vs.\ 32.11\%), and a fixed weighting of the same objective is within 0.20 points on long CIFAR-100-C streams.
+It does not win everywhere, and we report where it loses: CoTTA is best on short CIFAR-10-C streams, EATA on ImageNet-C and on short CIFAR-100-C streams (31.94\% vs.\ 32.11\%), and a fixed weighting of the same objective is within 0.20 points on long CIFAR-100-C streams, with no detectable difference ($p=0.055$). We did not test RMT, ViDA or DomainNet (Section~\ref{sec:limits}).
 The contributions are:
 \begin{itemize}
 \item A per-batch, look-ahead, derivative-free loss-weight search for CTTA that shares two backward passes among all candidates, with its time and memory complexity (Section~\ref{sec:method}).
@@ -98,7 +98,7 @@ On standard 10,000-image CIFAR-100-C streams SwarmCDA-S has 30.62\% online error
 On gradual CIFAR-100-C shifts it has the lowest mean error, 26.42\% against 26.68\% for EATA and 27.32\% for CoTTA (five orders, too few for a significance test).
 Over ten recurring visits its error falls by 0.9 points, while Tent rises from 33.0\% to 91.4\% and SAR from 32.6\% to 77.2\%.
 On ImageNet-C with ResNet-50 it is second (60.05\%), 0.87 points ahead of SAR and 5.56 ahead of CoTTA, and 1.21 behind EATA.
-The fixed weighting of the same anchored objective is within 0.20 points of SwarmCDA-S on long CIFAR-100-C streams ($p=0.055$), so most of the gain over prior methods comes from the anchored objective and the stable fitness, not from the search itself.
+The fixed weighting of the same anchored objective is within 0.20 points of SwarmCDA-S on long CIFAR-100-C streams, with no detectable difference ($p=0.055$), so most of the gain over prior methods comes from the anchored objective and the stable fitness, not from the search itself.
 \end{itemize}
 We also include an entropy-based re-diversification step; ablations show no measurable effect, so we do not claim it as a contribution.
 
@@ -491,7 +491,7 @@ The practical lesson is that the fitness, not the optimizer, decides whether onl
 % =============================================================================
 We studied label-free online loss weighting for continual test-time adaptation with a particle swarm that chooses entropy, diversity and anchor weights for every batch at nine forward-pass equivalents.
 Against eight baselines at their published settings, the original in-sample version ties Tent and SAR on CIFAR-10-C and SHOT-IM and SAR on CIFAR-100-C (where it beats Tent), trails SHOT-IM and CoTTA on CIFAR-10-C and EATA on CIFAR-100-C, and on CIFAR-100-C loses to a fixed weighting because its fitness drives the weights to the box edge.
-A stability-aware fitness (next-batch scoring, a prediction-stability penalty, a minimum anchor weight) fixes this drift: it gives the lowest error on standard 10,000-image CIFAR-100-C streams (30.62\%, 1.05 points below CoTTA and 1.48 below EATA) and the lowest mean error on gradual shifts (26.42\%) and stays stable under recurring shifts, but it does not significantly beat a well-chosen fixed weighting, and EATA is best on ImageNet-C; on the natural style shift of Office-Home all adapting methods gain a similar 0.6--0.8 points and cannot be told apart.
+A stability-aware fitness (next-batch scoring, a prediction-stability penalty, a minimum anchor weight) fixes this drift: it gives the lowest error on standard 10,000-image CIFAR-100-C streams (30.62\%, 1.05 points below CoTTA and 1.48 below EATA) and the lowest mean error on gradual shifts (26.42\%) and stays stable under recurring shifts, but it does not significantly beat a well-chosen fixed weighting (0.20 points, $p=0.055$), and EATA is best on ImageNet-C; on the natural style shift of Office-Home all adapting methods gain a similar 0.6--0.8 points and cannot be told apart.
 Future work should test whether a stable fitness lets the search adapt richer quantities than three loss weights, such as per-layer learning rates, and should add the baselines and benchmarks we could not run (RMT, ViDA, DomainNet).
 
 % =============================================================================
@@ -549,6 +549,36 @@ The authors wrote the remaining text, designed and ran all experiments, reviewed
 \bibitem{yuan2023rotta} L. Yuan, B. Xie, and S. Li, ``Robust test-time adaptation in dynamic scenarios,'' in \emph{Proc. IEEE/CVF CVPR}, 2023, pp. 15922--15932.
 \bibitem{zagoruyko2016wrn} S. Zagoruyko and N. Komodakis, ``Wide residual networks,'' in \emph{Proc. BMVC}, 2016, pp. 87.1--87.12.
 \end{thebibliography}
+
+
+\begin{IEEEbiographynophoto}{Blen Nigussie}
+is currently pursuing the B.Sc. degree in Software Engineering at the School of Information Technology and Engineering, Addis Ababa University, Addis Ababa, Ethiopia.
+Research interests include machine learning, domain adaptation and the reproducible reporting of experiments.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Eleni Abebe}
+is currently pursuing the B.Sc. degree in Software Engineering at the School of Information Technology and Engineering, Addis Ababa University, Addis Ababa, Ethiopia.
+Research interests include continual learning, test-time adaptation and metaheuristic optimization.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Feven Muluken}
+is currently pursuing the B.Sc. degree in Software Engineering   at the School of Information Technology and Engineering, Addis Ababa University, Addis Ababa, Ethiopia.
+Research interests include deep learning, robustness to distribution shift and experiment automation.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Hayat Ahmedjara}
+is currently pursuing the B.Sc. degree in Software Engineering at the School of Information Technology and Engineering, Addis Ababa University, Addis Ababa, Ethiopia.
+Research interests include machine learning, computer vision, statistical evaluation of learning algorithms and domain adaptation.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Sinsine Wono}
+is currently pursuing the B.Sc. degree in Software Engineering at the School of Information Technology and Engineering, Addis Ababa University, Addis Ababa, Ethiopia.
+Research interests include computer vision, large-scale benchmarking and data pipelines.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Beakal Gizachew Assefa}
+is a Lecturer with the School of Information Technology and Engineering, Addis Ababa University, Addis Ababa, Ethiopia.
+\end{IEEEbiographynophoto}
 
 \EOD
 \end{document}

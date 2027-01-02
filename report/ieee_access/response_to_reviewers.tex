@@ -25,7 +25,7 @@ Locations refer to the revised manuscript; \where{\S} denotes a section.
 
 \section*{Summary of the main changes}
 \begin{itemize}
-\item Converted to the official IEEE Access template; 10 pages (previously 30 in LNCS format).
+\item Converted to the official IEEE Access template; 11 pages (previously 30 in LNCS format).
 \item Main comparison now uses every baseline at its published setting, over 30 domain orders on CIFAR-10-C and CIFAR-100-C, with EATA on SGD and CoTTA with 32 augmentations \where{\S V-A, Tables 2--3}.
 \item New baselines SAR and RoTTA; new ViT-B/16 backbone \where{\S IV, \S V-A, \S V-B}.
 \item ImageNet-C with ResNet-50 and ViT-B/16, and standard 10,000-image CIFAR streams \where{\S V-B, Table 4}.
@@ -35,6 +35,7 @@ Locations refer to the revised manuscript; \where{\S} denotes a section.
 \item Office-Home kept as the natural-shift benchmark and justified with its data instead of removed \where{\S V-F, Table 8}.
 \item How the two SwarmCDA-S constants ($\gamma=1$, anchor floor 0.5) were chosen is stated: set in advance, not tuned on the test corruptions \where{\S III-D}.
 \item Abstract, introduction and contribution list now quantify the results against the strongest baselines (e.g.\ 30.62\% vs.\ 31.67\% for CoTTA and 32.10\% for EATA on standard CIFAR-100-C streams); the last contribution lists the gains and losses with their numbers \where{Abstract, \S I}.
+\item Short biographies of all six authors added, as IEEE Access requires \where{end of the paper}. The claim against the fixed weighting is kept modest everywhere it appears: it comes within 0.20 points of SwarmCDA-S with no detectable difference ($p=0.055$) \where{Abstract, \S I, \S V-B, \S VII}; that RMT, ViDA and DomainNet were not tested is stated in \S I, limitation 1 and the conclusion.
 \item AI-use disclosure added \where{Acknowledgment}; every reference checked against its DOI or official listing, page numbers completed and two entries corrected \where{References}.
 \end{itemize}
 
@@ -44,11 +45,11 @@ We agree. The matched-budget comparison is no longer the main result. The main t
 
 \section*{2. Abstract}
 \rc{Cut to about 200 words; rewrite the confusing sentence; remove ``from-scratch''; give the main result and its limit together; keep the final message as a full sentence.}
-Rewritten: six sentences, 233 words (previously over 250), within the IEEE Access limit of 250. ``From-scratch'' is removed throughout. The main result is given with its number and its margin over the strongest baselines (``30.62\% online error on standard 10,000-image CIFAR-100-C streams, 1.05 points (3.3\% relative) below the strongest baseline, CoTTA (31.67\%), and 1.48 points below EATA''), and each result is stated together with its limit (``on ImageNet-C it beats SAR by 0.87 and CoTTA by 5.56 points but trails EATA by 1.21''). The confusing SHOT-IM/EATA sentence no longer exists in its old form, because the published setting is now the main comparison. The final message is a full sentence: ``A fixed weighting of the same anchored objective comes within 0.20 points of SwarmCDA-S, so online loss weighting pays off as a stabilizer on long streams rather than as a large error reduction.''
+Rewritten: six sentences, 238 words (previously over 250), within the IEEE Access limit of 250. ``From-scratch'' is removed throughout. The main result is given with its number and its margin over the strongest baselines (``30.62\% online error on standard 10,000-image CIFAR-100-C streams, 1.05 points (3.3\% relative) below the strongest baseline, CoTTA (31.67\%), and 1.48 points below EATA''), and each result is stated together with its limit (``on ImageNet-C it beats SAR by 0.87 and CoTTA by 5.56 points but trails EATA by 1.21''). The confusing SHOT-IM/EATA sentence no longer exists in its old form, because the published setting is now the main comparison. The final message is a full sentence: ``A fixed weighting of the same anchored objective comes within 0.20 points of SwarmCDA-S, so online loss weighting pays off as a stabilizer on long streams rather than as a large error reduction.''
 
 \section*{3. Target journal}
 \rc{Submit to IEEE Access; use the IEEE Access template and keep the paper under about 20 pages.}
-Done: the manuscript uses the official IEEE Access \LaTeX{} template (version of 13 May 2026, \texttt{ieeeaccess.cls} with its fonts) and has 10 pages.
+Done: the manuscript uses the official IEEE Access \LaTeX{} template (version of 13 May 2026, \texttt{ieeeaccess.cls} with its fonts) and has 11 pages.
 
 \section*{4. Must-fix before submission}
 \rc{1. Remove course traces: page-1 header, roster and contribution matrix with student IDs (replace with a CRediT statement), the mention of ``Kaggle accounts of four members''.}
@@ -114,6 +115,7 @@ The abstract states the findings with their numbers and compares them to the str
 \item Rewrite title, abstract and contributions; fix tables and Fig.\ 2 --- done.
 \item Convert to the IEEE Access template --- done.
 \item List Beakal Gizachew Assefa as the corresponding author --- done.
+\item Author biographies --- done.
 \item Overleaf project that compiles without errors --- the project compiles without errors; the link is shared with Dr.\ Beakal Gizachew Assefa.
 \item Language edit, internal review by the instructor, cover letter and submission --- pending the instructor's review of this version.
 \end{itemize}
